@@ -1,0 +1,442 @@
+﻿@model MultiPlug.Base.Http.EdgeApp
+
+@functions
+{
+    string isEnabled(bool theValue)
+    {
+        return (theValue) ? "checked" : "";
+    }
+}
+
+<form action="" method="post" accept-charset="utf-8" enctype="application/x-www-form-urlencoded" autocomplete="off">
+    <div class="row-fluid" style="position:sticky; top: 41px; z-index: 1;">
+        <div class="box">
+            <div class="span2">
+                <a href="@Raw(Model.Context.Paths.Home)"><img alt="Modbus Logo" src="@Raw(Model.Context.Paths.Assets)images/modbus.png"></a>
+            </div>
+            <div class="span8">
+                <p style="font-size:22.75px; padding-top:10px; text-align:center;">Slave</p>
+            </div>
+            <div class="span2" style="text-align: right;">
+                <button type="submit" value="submit" style="height:54px; width:65px" class="item btn"><i class="icon-save icon-large"></i><p>Save</p></button>
+            </div>
+        </div>
+    </div>
+    <section class="row-fluid">
+        <input type="hidden" name="guid" value="@Model.Extension.Model.Guid">
+
+        @Include("MultiPlug.Ext.ModbusTCP.ModbusTCP_Settings_Navigation")
+    <div class="row-fluid">
+        <ul class="nav nav-tabs">
+            <li class=""><a href="@Raw(Model.Context.Paths.Home)slaves/slave/?id=@Model.Extension.Model.Guid">Slave</a></li>
+            <li class="active"><a href="@Raw(Model.Context.Paths.Current)?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address">Data Store</a></li>
+        </ul>
+    </div>
+
+        <div class="row-fluid">
+            <div class="box">
+                <div class="box no-border non-collapsible">
+                    <div class="row-fluid">
+                        <div class="row-fluid">
+                            <div class="span2">
+                                <div class="span12">
+                                    <div class="row-fluid"><div class="span12">Address</div></div>
+                                    <div class="row-fluid"><div class="span12"><input name="Address" class="input-block-level" type="number" min="1" max="247" step="1" value="@Raw(Model.Extension.Model.Address == null ? Model.Extension.Model.NextAvailableAddress.ToString() : Model.Extension.Model.Address.ToString())" @Raw(Model.Extension.Model.Address != null ? "disabled" : string.Empty)></div></div>
+@if(Model.Extension.Model.Address != null)
+{
+<input type="hidden" name="Address" value="@Model.Extension.Model.Address">
+}
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Coil Discretes</h4>
+                    <p><i class="icon-info-sign"></i> Read and Write for the Master and Slave</p>
+                    <div class="row-fluid">
+                        <div class="well">
+@if(@Model.Extension.Model.Address != null)
+{
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Address</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var CoilDiscrete in @Model.Extension.Model.CoilDiscretes)
+                                        {
+                                            <tr>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilDiscrete.Id">@CoilDiscrete.Address</a></td>
+                                                <td>
+                                                    <div class="btn-group btn-fr">
+                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilDiscrete.Id"><i class="icon-edit"></i></a>
+                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)coildiscrete/delete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilDiscrete.Id"><i class="icon-trash"></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                        <tr>
+                                            <td></td>
+                                            <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+}
+else
+{
+                            <p><b>Save to create a Coil Discrete.</b></p>
+}
+                        </div>
+                    </div>
+
+                    <h4>Coil Inputs</h4>
+                    <p><i class="icon-info-sign"></i> Read Only for the Master. Read and Write for the Slave</p>
+                    <div class="row-fluid">
+                        <div class="well">
+@if(@Model.Extension.Model.Address != null)
+{
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Address</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var CoilInput in @Model.Extension.Model.CoilInputs)
+                                        {
+                                            <tr>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)coilinput/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilInput.Id">@CoilInput.Address</a></td>
+                                                <td>
+                                                    <div class="btn-group btn-fr">
+                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)coilinput?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilInput.Id"><i class="icon-edit"></i></a>
+                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)coilinput/delete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilInput.Id"><i class="icon-trash"></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    <tr>
+                                        <td></td>
+                                        <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)coilinput/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+}
+else
+{
+                            <p><b>Save to create a Coil Input.</b></p>
+}
+                        </div>
+                    </div>
+
+                    <h4>Holding Registers</h4>
+                    <p><i class="icon-info-sign"></i> Read and Write for the Master and Slave</p>
+                    <div class="row-fluid">
+                        <div class="well">
+@if(@Model.Extension.Model.Address != null)
+{
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Start Address</th>
+                                            <th>Points</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var Datastore in @Model.Extension.Model.HoldingRegisters)
+                                        {
+                                            <tr>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Address</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Points</a></td>
+                                                <td>
+                                                    <div class="btn-group btn-fr">
+                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-edit"></i></a>
+                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)holdingregister/delete/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-trash"></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+}
+else
+{
+                            <p><b>Save to create a Holding Register.</b></p>
+}
+                        </div>
+                    </div>
+
+                    <h4>Input Registers</h4>
+                    <p><i class="icon-info-sign"></i> Read Only for the Master. Read and Write for the Slave</p>
+                    <div class="row-fluid">
+                        <div class="well">
+@if(@Model.Extension.Model.Address != null)
+{
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Start Address</th>
+                                            <th>Points</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var Datastore in @Model.Extension.Model.InputRegisters)
+                                        {
+                                            <tr>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Address</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Points</a></td>
+                                                <td>
+                                                    <div class="btn-group btn-fr">
+                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-edit"></i></a>
+                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Home)inputregister/delete/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-trash"></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+}
+else
+{
+                            <p><b>Save to create a Input Register.</b></p>
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+<script type="text/javascript" src="@Raw(Model.Context.Paths.Assets)js/jquery.dirty.min.js"></script>
+@*<script>
+
+    @if ( string.IsNullOrEmpty( Model.Extension.Model.Guid))
+    {
+        <text>$("form").dirty("setAsDirtyPermanent");</text>
+    }
+
+        var writeSuggestionList = [];
+        var html1 = '<li><a class="WriteSuggestion" data-suggestiontext="';
+        var html2 = '" href="#">'
+        var html3 = '</a></li>';
+
+        @for (int j = 0; j < WriteSugestions.Length; j++)
+        {
+    @:writeSuggestionList.push(html1);
+    <text>writeSuggestionList.push('\</text>@WriteSugestions[j][0]<text>');</text>
+    @:writeSuggestionList.push(html2);
+    <text>writeSuggestionList.push('</text>@WriteSugestions[j][1]<text>');</text>
+    @:writeSuggestionList.push(html3);
+        }
+
+        writeSuggestionList = writeSuggestionList.join('');
+
+        function NewSubscription() {
+            return '<tr>\
+                <td class="span3">\
+                    <input name="WriteSubscriptionGuids" type="hidden" value="">\
+                    <input name="WriteSubscriptionIds" class="input-block-level mp-event-picker" type="text" value="">\
+                </td>\
+                <td class="span1">\
+                    <input type="hidden" name="WriteSubscriptionIgnoreDatas" value="false">\
+                    <input type="checkbox" name="WriteSubscriptionIgnoreDatas" value="true">\
+                </td>\
+                <td class="span2">\
+                    <div class="input-prepend">\
+                        <div class="btn-group">\
+                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
+                                <span class="caret">\
+                                </span>\
+                            </button>\
+                            <ul class="dropdown-menu">'
+            + writeSuggestionList +
+                            '</ul>\
+                        </div>\
+                        <input name="WriteSubscriptionWritePrefixs" class="span9" type="text" value="">\
+                    </div>\
+                </td>\
+                <td class="span2">\
+                    <div class="input-prepend">\
+                        <div class="btn-group">\
+                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
+                                <span class="caret">\
+                                </span>\
+                            </button>\
+                            <ul class="dropdown-menu">'
+            + writeSuggestionList +
+                            '</ul>\
+                        </div>\
+                        <input name="WriteSubscriptionWriteSeparators" class="span9" type="text" value="">\
+                    </div>\
+                </td>\
+                <td class="span2">\
+                    <div class="input-prepend">\
+                        <div class="btn-group">\
+                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
+                                <span class="caret">\
+                                </span>\
+                            </button>\
+                            <ul class="dropdown-menu">'
+            + writeSuggestionList +
+                            '</ul>\
+                        </div>\
+                        <input name="WriteSubscriptionWriteSuffixs" class="span9" type="text" value="">\
+                    </div>\
+                </td>\
+                <td class="span1">\
+                    <input type="hidden" name="WriteSubscriptionIsHexs" value="false">\
+                    <input type="checkbox" name="WriteSubscriptionIsHexs" value="true">\
+                </td>\
+                <td class="span1">\
+                    <a class="btn btn-red btn-deletesubscriptiontemp" href="#"><i class="icon-trash"></i></a>\
+                </td>\
+            </tr>'
+        }
+
+        $("#btn-subscription").click(function () {
+            $('#SubscriptionsTable tr:last').before(NewSubscription());
+
+            $(".btn-deletesubscriptiontemp").click(function (event) {
+                event.preventDefault();
+                $(this).closest("tr").remove();
+            });
+
+            applyWriteSuggestion();
+            applyMPEventPickerOnClick();
+            $("form").dirty("setAsDirty");
+        });
+
+        $(".btn-deletesubscription").click(function (event) {
+            event.preventDefault();
+            var theRow = $(this).closest("tr");
+            if (confirm("Delete the Subscription?")) {
+                $.post($(this).attr('href'), function (data) {
+
+                })
+                .done(function () {
+                    theRow.remove();
+                });
+            }
+        });
+
+        function applyWriteSuggestion() {
+            $('.WriteSuggestion').click(function (event) {
+                event.preventDefault();
+                var inputtext = $(this).closest(".input-prepend").find("input");
+                $(inputtext).val($(inputtext).val() + $(this).attr("data-suggestiontext"));
+                $("form").dirty("setAsDirty");
+            });
+        }
+
+        applyWriteSuggestion();
+
+        function newAllowElement() {
+            return '<li>\
+                <div class="control-group">\
+                    <div class="controls">\
+                        <div class="span10">\
+                            <input name="AllowedList" type="text" value="" class="input-block-level">\
+                        </div>\
+                        <div class="span2">\
+                            <button type="button" class="item btn btn-red delete-allow"><i class="icon-trash"></i></button>\
+                        </div>\
+                    </div>\
+                </div>\
+            </li>';
+        }
+
+        function ApplyAllowDelete(theSelector) {
+            $(theSelector).on('click', '.delete-allow', function () {
+                var id = $(this).attr('value');
+                var closestli = $(this).closest("li");
+                closestli.remove();
+                $("form").dirty("setAsDirty");
+            });
+        }
+
+        $('#NewAllow').on('click', function () {
+            $('#Allowed').append(newAllowElement());
+            var NewAllow = $('#Allowed li:last-child');
+            ApplyAllowDelete(NewAllow.find(':button'));
+            $("form").dirty("setAsDirty");
+        });
+
+        ApplyAllowDelete(document);
+
+        function NewPing() {
+            return '<tr>\
+                <td class="span6">\
+                    <div class="input-prepend input-block-level">\
+                        <div class="btn-group">\
+                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
+                                <span class="caret">\
+                                </span>\
+                            </button>\
+                            <ul class="dropdown-menu">'
+                + writeSuggestionList +
+                '</ul>\
+                        </div>\
+                        <input name="PingReads" class="span9" type="text" value="">\
+                    </div>\
+                </td>\
+                <td class="span5">\
+                    <div class="input-prepend input-block-level">\
+                        <div class="btn-group">\
+                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
+                                <span class="caret">\
+                                </span>\
+                            </button>\
+                            <ul class="dropdown-menu">'
+                + writeSuggestionList +
+                '</ul>\
+                        </div>\
+                        <input name="PingWrites" class="span9" type="text" value="">\
+                    </div>\
+                </td>\
+                <td class="span1">\
+                    <a class="btn btn-red btn-deletepingtemp" href="#"><i class="icon-trash"></i></a>\
+                </td>\
+            </tr>'
+        }
+
+        $("#btn-ping").click(function () {
+            $('#PingsTable tr:last').before(NewPing());
+
+            $(".btn-deletepingtemp").click(function (event) {
+                event.preventDefault();
+                $(this).closest("tr").remove();
+            });
+
+            applyWriteSuggestion();
+            $("form").dirty("setAsDirty");
+        });
+
+        $(".btn-deleteping").click(function (event) {
+            event.preventDefault();
+            var theRow = $(this).closest("tr");
+            if (confirm("Delete the Echo Request?")) {
+                $.post($(this).attr('href'), function (data) {
+
+                })
+                .done(function () {
+                    theRow.remove();
+                });
+            }
+        });
+    </script>*@

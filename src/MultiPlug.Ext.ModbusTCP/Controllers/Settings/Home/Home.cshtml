@@ -1,0 +1,32 @@
+﻿@model MultiPlug.Base.Http.EdgeApp
+
+<div class="row-fluid">
+    <div class="box">
+        <div class="span2">
+            <a href="@Raw(Model.Context.Paths.Home)"><img alt="Modbus Icon" src="@Raw(Model.Context.Paths.Assets)images/modbus.png"></a>
+        </div>
+        <div class="span8">
+            <p style="font-size:22.75px; padding-top:10px; text-align:center;">MultiPlug.Ext.ModbusTCP</p>
+        </div>
+    </div>
+</div>
+
+@Include("MultiPlug.Ext.ModbusTCP.ModbusTCP_Settings_Navigation")
+
+<section class="row-fluid">
+    <h3></h3>
+    <div class="box">
+        <div class="row-fluid">
+            <a href="@Raw(Model.Context.Paths.Home)masters/" class="btn btn-blue quick-btn span2">
+                <span class="label">@Model.Extension.Model.MasterCount</span>
+                <i class="icon-signin"></i>
+                <span class="quick-btn-title">Masters (Client)</span>
+            </a>
+            <a href="@Raw(Model.Context.Paths.Home)slaves/" class="btn btn-blue quick-btn span2">
+                <span class="label">@Model.Extension.Model.SlaveCount</span>
+                <i class="icon-signout"></i>
+                <span class="quick-btn-title">Slaves (Server)</span>
+            </a>
+        </div>
+    </div>
+</section>

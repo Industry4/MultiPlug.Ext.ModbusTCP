@@ -2,7 +2,7 @@
 <package >
   <metadata>
     <id>MultiPlug.Ext.ModbusTCP</id>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
     <title>Modbus TCP Extension for the MultiPlug .Net Edge Computing Platform</title>
     <authors>4IR.UK</authors>
     <owners>4IR.UK</owners>
@@ -27,6 +27,7 @@
   <files>
     <file src="images\multiplugico.png" target="images\" />
     <file src="..\..\src\MultiPlug.Ext.ModbusTCP\bin\Release\MultiPlug.Ext.ModbusTCP.dll" target="lib\net472" />
+    <file src="..\..\src\MultiPlug.Ext.ModbusTCP\bin\Release\NModbus.dll" target="lib\net472" />
     <file src="..\..\README.md" target="docs\" />
     <file src="..\..\LICENSE.txt" target="docs\" />
   </files>

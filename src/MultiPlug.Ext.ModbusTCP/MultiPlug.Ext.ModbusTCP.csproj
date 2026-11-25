@@ -37,8 +37,13 @@
     <Reference Include="MultiPlug.Extension.Core, Version=1.0.64.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\MultiPlug.Extension.Core.1.0.64\lib\net472\MultiPlug.Extension.Core.dll</HintPath>
     </Reference>
+    <Reference Include="NModbus, Version=3.0.83.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\i4Core\Connector\packages\NModbus.3.0.83\lib\net46\NModbus.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -47,11 +52,94 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Components\ModbusMaster\ModbusMasterComponent.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveCoilDiscrete.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveCoilInput.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveComponent.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveConnection.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveDataStore.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveHoldingRegister.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveInputRegister.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveStorage.cs" />
+    <Compile Include="Components\ModbusSlave\PointOperation.cs" />
+    <Compile Include="Components\ModbusSlave\SparsePointSource.cs" />
+    <Compile Include="Components\ModbusSlave\StorageEventArgs.cs" />
+    <Compile Include="Components\Utils\LocalIPAddressList.cs" />
+    <Compile Include="Components\Utils\Conversions.cs" />
+    <Compile Include="Controllers\Assets\AssetsEndpoint.cs" />
+    <Compile Include="Controllers\Assets\CSSController.cs" />
+    <Compile Include="Controllers\Assets\ImagesController.cs" />
+    <Compile Include="Controllers\Settings\About\AboutController.cs" />
+    <Compile Include="Controllers\Settings\Home\HomeController.cs" />
+    <Compile Include="Controllers\Settings\Masters\MastersController.cs" />
+    <Compile Include="Controllers\Settings\SettingsApp.cs" />
+    <Compile Include="Controllers\Settings\SharedRazor\Templates.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Controllers\Settings\SharedRazor\NotFound.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slaves.cshtml" />
+    <Compile Include="Controllers\Settings\Slaves\SlavesController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\SlaveCoilDiscreteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\Subscription\SlaveCoilDiscreteSubscriptionController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\SlaveCoilInputController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\Subscription\SlaveCoilInputSubscriptionController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\SlaveDataStoreController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\SlaveController.cs" />
+    <Compile Include="Core.cs" />
+    <Compile Include="Diagnostics\EventLogDefinitions.cs" />
+    <Compile Include="Diagnostics\EventLogEntryCodes.cs" />
     <Compile Include="ModbusTCP.cs" />
+    <Compile Include="Models\Components\ModbusMasterProperties.cs.cs" />
+    <Compile Include="Models\Components\ModbusSlaveCoilDiscreteProperties.cs" />
+    <Compile Include="Models\Components\ModbusSlaveCoilInputProperties.cs" />
+    <Compile Include="Models\Components\ModbusSlaveDataStoreProperties.cs" />
+    <Compile Include="Models\Components\ModbusSlaveProperties.cs" />
+    <Compile Include="Models\Exchange\BoolEvent.cs" />
+    <Compile Include="Models\Exchange\BoolSubscription.cs" />
+    <Compile Include="Models\Load\LoadModel.cs" />
+    <Compile Include="Models\Settings\AboutModel.cs" />
+    <Compile Include="Models\Settings\HomeModel.cs" />
+    <Compile Include="Models\Settings\MastersModel.cs" />
+    <Compile Include="Models\Settings\SlavesModel.cs" />
+    <Compile Include="Models\Settings\Slave\SlaveCoilDiscreteModel.cs" />
+    <Compile Include="Models\Settings\Slave\SlaveDataStoreModel.cs" />
+    <Compile Include="Models\Settings\Slave\SlaveCoilInputModel.cs" />
+    <Compile Include="Models\Settings\Slave\SlaveSetupModel.cs" />
+    <Compile Include="Models\Settings\SubscriptionModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Controllers\Settings\About\SettingsAbout.cshtml" />
+    <None Include="Controllers\Settings\Home\Home.cshtml" />
+    <None Include="Controllers\Settings\Masters\Masters.cshtml" />
+    <None Include="Controllers\Settings\SharedRazor\SettingsNavigation.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\SlaveCoilDiscrete.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\Subscription\SlaveCoilDiscreteSubscription.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\SlaveCoilInput.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\Subscription\SlaveCoilInputSubscription.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\SlaveDataStore.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\Slave.cshtml" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\" />
+    <Folder Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Controllers\Assets\Resources\Css\modbus.css" />
+    <Content Include="Controllers\Assets\Resources\Image\modbus.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy "$(ProjectDir)bin\$(ConfigurationName)\MultiPlug.Ext.ModbusTCP.dll" "C:\projects\i4Core\Connector\MultiPlug.CLI\bin\$(ConfigurationName)\extensions\MultiPlug.Ext.ModbusTCP" /Y /I</PostBuildEvent>
+  </PropertyGroup>
 </Project>
