@@ -9,6 +9,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     public class ModbusSlaveCoilInput : ModbusSlaveCoilInputProperties
     {
         internal event Action SubscriptionsUpdated;
+        internal event Action<ushort, bool> BoolValueUpdated;
 
         public ModbusSlaveCoilInput()
         {
@@ -45,7 +46,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     }
                     else
                     {
-                        Search = Subscriptions.FirstOrDefault(ds => ds.Guid == NewBoolSubscription.Guid);
+                        Search = Subscriptions.FirstOrDefault(Subscription => Subscription.Guid == NewBoolSubscription.Guid);
                     }
 
                     if (Search == null)
@@ -55,6 +56,8 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                             Guid = string.Copy(NewBoolSubscription.Guid)
                         };
 
+                        Search.BoolValue += OnBoolValueUpdated;
+
                         NewBoolSubscriptions.Add(Search);
                     }
 
@@ -62,7 +65,6 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     {
                         SubscriptionsUpdatedFlag = true;
                     }
-
                 }
 
                 if (NewBoolSubscriptions.Count() > 0)
@@ -78,6 +80,28 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     SubscriptionsUpdated?.Invoke();
                 }
             }
+        }
+
+        private void OnBoolValueUpdated(bool isTrue)
+        {
+            BoolValueUpdated?.Invoke(Address.Value, isTrue);
+        }
+
+        internal bool Delete(string theSubscriptionGuid)
+        {
+            var Search = Subscriptions.FirstOrDefault(Subscription => Subscription.Guid == theSubscriptionGuid);
+
+            if(Search != null)
+            {
+                Search.BoolValue -= OnBoolValueUpdated;
+                var list = Subscriptions.ToList();
+                list.Remove(Search);
+                Subscriptions = list.ToArray();
+                SubscriptionsUpdated?.Invoke();
+                return true;
+            }
+
+            return false;
         }
     }
 }

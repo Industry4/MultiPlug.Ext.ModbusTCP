@@ -6,7 +6,7 @@ namespace MultiPlug.Ext.ModbusTCP.Models.Settings.Slave
     public class SlaveDataStoreModel
     {
         public string Guid { get; internal set; }
-        public byte? Address { get; set; }
+        public ushort? Address { get; set; }
         public ModbusSlaveCoilDiscrete[] CoilDiscretes { get; internal set; }
         public ModbusSlaveCoilInput[] CoilInputs { get; internal set; }
         public ModbusSlaveHoldingRegister[] HoldingRegisters { get; internal set; }

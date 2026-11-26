@@ -92,8 +92,8 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     foreach (ModbusSlaveDataStore DataStore in NewDataStores)
                     {
                         list.Add(DataStore);
-                        DataStore.EventsUpdated += OnDataStore_EventsUpdated;
-                        DataStore.SubscriptionsUpdated += OnDataStore_SubscriptionsUpdated;
+                        DataStore.EventsUpdated += OnEventsUpdated;
+                        DataStore.SubscriptionsUpdated += OnSubscriptionsUpdated;
                     }
 
                     DataStores = list.ToArray();
@@ -105,14 +105,35 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             Connection.Connect(DataStores, NICIndex, IPAddress, Port);
         }
 
-        private void OnDataStore_SubscriptionsUpdated()
+        private void OnSubscriptionsUpdated()
         {
             SubscriptionsUpdated?.Invoke();
         }
 
-        private void OnDataStore_EventsUpdated()
+        private void OnEventsUpdated()
         {
             EventsUpdated?.Invoke();
+        }
+
+        internal bool Delete(ModbusSlaveDataStore theModbusSlaveDataStore)
+        {
+            ModbusSlaveDataStore DataStore = DataStores.FirstOrDefault(c => c.Address == theModbusSlaveDataStore.Address);
+
+            if (DataStore != null)
+            {
+                DataStore.EventsUpdated -= OnEventsUpdated;
+                DataStore.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                var ds = DataStores.ToList();
+                ds.Remove(DataStore);
+                DataStores = ds.ToArray();
+                OnEventsUpdated();
+                OnSubscriptionsUpdated();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }

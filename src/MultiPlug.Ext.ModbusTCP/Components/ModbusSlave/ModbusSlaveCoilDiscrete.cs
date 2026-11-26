@@ -1,8 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using MultiPlug.Ext.ModbusTCP.Components.Utils;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
 using MultiPlug.Ext.ModbusTCP.Models.Exchange;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 {
@@ -10,6 +11,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     {
         internal event Action EventsUpdated;
         internal event Action SubscriptionsUpdated;
+        internal event Action<ushort, bool> BoolValueUpdated;
 
         private bool m_CurrentValue;
 
@@ -67,14 +69,15 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                             Guid = string.Copy(NewBoolSubscription.Guid)
                         };
 
+                        Search.BoolValue += OnBoolValueUpdated;
+
                         NewBoolSubscriptions.Add(Search);
                     }
 
-                    if(BoolSubscription.Merge(Search, NewBoolSubscription) )
+                    if (BoolSubscription.Merge(Search, NewBoolSubscription))
                     {
                         SubscriptionsUpdatedFlag = true;
                     }
-
                 }
 
                 if (NewBoolSubscriptions.Count() > 0)
@@ -92,6 +95,11 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             }
         }
 
+        private void OnBoolValueUpdated(bool isTrue)
+        {
+            BoolValueUpdated?.Invoke(Address.Value, isTrue);
+        }
+
         internal void SetValue(bool isTrue)
         {
             if(m_CurrentValue != isTrue)
@@ -103,6 +111,23 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     new Base.Exchange.PayloadSubject(Event.Subjects[0], m_CurrentValue ? Event.TrueValue : Event.FalseValue)
                 }));
             }
+        }
+
+        internal bool Delete(string theSubscriptionGuid)
+        {
+            var Search = Subscriptions.FirstOrDefault(Subscription => Subscription.Guid == theSubscriptionGuid);
+
+            if (Search != null)
+            {
+                Search.BoolValue -= OnBoolValueUpdated;
+                var list = Subscriptions.ToList();
+                list.Remove(Search);
+                Subscriptions = list.ToArray();
+                SubscriptionsUpdated?.Invoke();
+                return true;
+            }
+
+            return false;
         }
     }
 }

@@ -56,51 +56,6 @@ namespace MultiPlug.Ext.ModbusTCP
             SubscriptionsUpdated?.Invoke();
         }
 
-        //internal void Add(SocketEndpointComponent[] theSocketClientComponents)
-        //{
-        //    foreach (SocketEndpointComponent SocketClientComponent in theSocketClientComponents)
-        //    {
-        //        SocketClientComponent.SubscriptionsUpdated += OnSubscriptionsUpdated;
-        //        SocketClientComponent.EventsUpdated += OnEventsUpdated;
-
-        //        var SocketEndpointsList = new List<SocketEndpointComponent>(SocketEndpoints);
-        //        SocketEndpointsList.Add(SocketClientComponent);
-        //        SocketEndpoints = SocketEndpointsList.ToArray();
-        //    }
-        //}
-
-        //internal void SocketEndpointDisconnectClient(string theSocketEndpointGuid, string theClientGuidToDelete)
-        //{
-        //    SocketEndpointComponent SocketEndpoint = SocketEndpoints.FirstOrDefault(e => e.Guid == theSocketEndpointGuid);
-
-        //    if (SocketEndpoint != null)
-        //    {
-        //        SocketEndpoint.DisconnectClient(theClientGuidToDelete);
-        //    }
-        //}
-
-        //internal void Remove(SocketEndpointComponent[] theSocketClientComponents)
-        //{
-        //    foreach (SocketEndpointComponent SocketEndpointComponent in theSocketClientComponents)
-        //    {
-        //        SocketEndpointComponent.SubscriptionsUpdated -= OnSubscriptionsUpdated;
-        //        SocketEndpointComponent.EventsUpdated -= OnEventsUpdated;
-        //        SocketEndpointComponent.Shutdown();
-        //        SocketEndpointComponent.Dispose();
-
-        //        var SocketEndpointsList = new List<SocketEndpointComponent>(SocketEndpoints);
-        //        SocketEndpointsList.Remove(SocketEndpointComponent);
-
-        //        SocketEndpoints = SocketEndpointsList.ToArray();
-        //    }
-
-        //    if (theSocketClientComponents.Any())
-        //    {
-        //        OnSubscriptionsUpdated();
-        //        OnEventsUpdated();
-        //    }
-        //}
-
         internal void Start()
         {
            // m_MultiPlugStarted = true;
@@ -115,128 +70,64 @@ namespace MultiPlug.Ext.ModbusTCP
             //Array.ForEach(SocketClients, s => s.Shutdown());
         }
 
-        //internal void Update(SocketEndpointProperties[] theSocketEndpointProperties)
-        //{
-            //foreach (SocketEndpointProperties SocketEndpointProperties in theSocketEndpointProperties)
-            //{
-            //    SocketEndpointComponent SocketEndpoint = SocketEndpoints.FirstOrDefault(e => e.Guid == SocketEndpointProperties.Guid);
-
-            //    if (SocketEndpoint != null)
-            //    {
-            //        SocketEndpoint.UpdateProperties(SocketEndpointProperties);
-            //    }
-            //    else
-            //    {
-            //        if (!string.IsNullOrEmpty(SocketEndpointProperties.Guid))
-            //        {
-            //            var Logger = MultiPlugServices.Logging.New(SocketEndpointProperties.Guid, Diagnostics.EventLogDefinitions.DefinitionsId);
-            //            SocketEndpoint = new SocketEndpointComponent(SocketEndpointProperties.Guid, Logger);
-            //            Add(new SocketEndpointComponent[] { SocketEndpoint });
-            //            SocketEndpoint.UpdateProperties(SocketEndpointProperties);
-            //            SocketEndpoint.Start(m_MultiPlugStarted);
-            //        }
-
-            //    }
-            //}
-        //}
-
-        internal void RemoveSocketEndpointSubcription(string theSocketEndpointGuid, string theSubcriptionGuid)
-        {
-            //SocketEndpointComponent SocketEndpoint = SocketEndpoints.FirstOrDefault(e => e.Guid == theSocketEndpointGuid);
-
-            //if (SocketEndpoint != null)
-            //{
-            //    SocketEndpoint.RemoveSubcription(theSubcriptionGuid);
-            //}
-        }
-
         internal void Add(ModbusSlaveComponent[] theModbusSlaveComponents)
         {
-            foreach (var item in theModbusSlaveComponents)
+            foreach (var ModbusSlaveComponent in theModbusSlaveComponents)
             {
-                item.SubscriptionsUpdated += OnSubscriptionsUpdated;
-                item.EventsUpdated += OnEventsUpdated;
+                ModbusSlaveComponent.SubscriptionsUpdated += OnSubscriptionsUpdated;
+                ModbusSlaveComponent.EventsUpdated += OnEventsUpdated;
 
-                var SocketClientsAdd = new List<ModbusSlaveComponent>(Slaves);
-                SocketClientsAdd.Add(item);
+                var SocketClientsAdd = new List<ModbusSlaveComponent>(Slaves)
+                {
+                    ModbusSlaveComponent
+                };
                 Slaves = SocketClientsAdd.ToArray();
             }
         }
-
-        //internal void Remove(SocketClientComponent[] theSocketClientComponents)
-        //{
-        //    foreach (SocketClientComponent SocketClientComponent in theSocketClientComponents)
-        //    {
-        //        SocketClientComponent.SubscriptionsUpdated -= OnSubscriptionsUpdated;
-        //        SocketClientComponent.EventsUpdated -= OnEventsUpdated;
-        //        SocketClientComponent.Shutdown();
-        //        SocketClientComponent.Dispose();
-
-        //        var SocketClientsList = new List<SocketClientComponent>(SocketClients);
-        //        SocketClientsList.Remove(SocketClientComponent);
-
-        //        SocketClients = SocketClientsList.ToArray();
-        //    }
-
-        //    if (theSocketClientComponents.Any())
-        //    {
-        //        OnSubscriptionsUpdated();
-        //        OnEventsUpdated();
-        //    }
-        //}
 
         internal void Update(ModbusSlaveProperties[] theSocketClientProperties)
         {
             foreach (var item in theSocketClientProperties)
             {
-                ModbusSlaveComponent SocketClient = Slaves.FirstOrDefault(c => c.Guid == item.Guid);
+                ModbusSlaveComponent ModbusSlave = Slaves.FirstOrDefault(c => c.Guid == item.Guid);
 
-                if (SocketClient != null)
+                if (ModbusSlave != null)
                 {
-                    SocketClient.UpdateProperties(item);
+                    ModbusSlave.UpdateProperties(item);
                 }
                 else
                 {
                     if (!string.IsNullOrEmpty(item.Guid))
                     {
                         var Logger = MultiPlugServices.Logging.New(item.Guid, Diagnostics.EventLogDefinitions.DefinitionsId);
-                        SocketClient = new ModbusSlaveComponent(item.Guid, Logger);
-                        Add(new ModbusSlaveComponent[] { SocketClient });
-                        SocketClient.UpdateProperties(item);
+                        ModbusSlave = new ModbusSlaveComponent(item.Guid, Logger);
+                        Add(new ModbusSlaveComponent[] { ModbusSlave });
+                        ModbusSlave.UpdateProperties(item);
                         //SocketClient.Start(m_MultiPlugStarted);
                     }
                 }
             }
         }
 
-        //internal void RemoveSocketClientSubscription(string theSocketClientGuid, string theSubcriptionGuid)
-        //{
-        //    SocketClientComponent SocketClient = SocketClients.FirstOrDefault(c => c.Guid == theSocketClientGuid);
+        internal bool Delete(ModbusSlaveComponent modbusSlaveComponent)
+        {
+            ModbusSlaveComponent ModbusSlave = Slaves.FirstOrDefault(c => c.Guid == modbusSlaveComponent.Guid);
 
-        //    if (SocketClient != null)
-        //    {
-        //        SocketClient.RemoveSubcription(theSubcriptionGuid);
-        //    }
-        //}
-
-        //internal void RemoveSocketEndpointEchoRequest(string theSocketEndpointGuid, string theId)
-        //{
-        //    SocketEndpointComponent SocketEndpoint = SocketEndpoints.FirstOrDefault(e => e.Guid == theSocketEndpointGuid);
-
-        //    if (SocketEndpoint != null)
-        //    {
-        //        SocketEndpoint.RemoveEchoRequest(theId);
-        //    }
-        //}
-
-        //internal void RemoveSocketClientEchoRequest(string theSocketClientGuid, string theId)
-        //{
-        //    SocketClientComponent SocketClient = SocketClients.FirstOrDefault(e => e.Guid == theSocketClientGuid);
-
-        //    if (SocketClient != null)
-        //    {
-        //        SocketClient.RemoveEchoRequest(theId);
-        //    }
-        //}
+            if(ModbusSlave != null)
+            {
+                ModbusSlave.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                ModbusSlave.EventsUpdated -= OnEventsUpdated;
+                var s = Slaves.ToList();
+                s.Remove(ModbusSlave);
+                Slaves = s.ToArray();
+                OnEventsUpdated();
+                OnSubscriptionsUpdated();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
 }

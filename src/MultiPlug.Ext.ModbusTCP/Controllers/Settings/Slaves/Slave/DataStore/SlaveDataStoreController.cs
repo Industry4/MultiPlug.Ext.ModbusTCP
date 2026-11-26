@@ -4,6 +4,7 @@ using System.Net;
 using MultiPlug.Base.Attribute;
 using MultiPlug.Base.Http;
 using MultiPlug.Ext.ModbusTCP.Components.ModbusSlave;
+using MultiPlug.Ext.ModbusTCP.Components.Utils;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
 using MultiPlug.Ext.ModbusTCP.Models.Settings.Slave;
 
@@ -17,7 +18,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore
             ModbusSlaveComponent Slave = null;
             ModbusSlaveDataStore DataStore = null;
 
-            Slave = Core.Instance.Slaves.FirstOrDefault(Endpoint => Endpoint.Guid == id);
+            Slave = Core.Instance.Slaves.FirstOrDefault(s => s.Guid == id);
 
             if (Slave == null)
             {
@@ -30,7 +31,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore
 
             if (ad != null)
             {
-                DataStore = Slave.DataStores.FirstOrDefault(Endpoint => Endpoint.Address == ad);
+                DataStore = Slave.DataStores.FirstOrDefault(ds => ds.Address == Conversions.UshortToByte(ad));
 
                 if (DataStore == null)
                 {
@@ -108,7 +109,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore
                     {
                         new ModbusSlaveDataStore()
                         {
-                            Address = theModel.Address
+                            Address = Conversions.UshortToByte(theModel.Address) 
                         }
                     }
                 } });

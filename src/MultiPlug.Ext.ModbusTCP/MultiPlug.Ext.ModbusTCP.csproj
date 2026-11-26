@@ -74,6 +74,12 @@
     <Compile Include="Controllers\Settings\Masters\MastersController.cs" />
     <Compile Include="Controllers\Settings\SettingsApp.cs" />
     <Compile Include="Controllers\Settings\SharedRazor\Templates.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\SlaveCoilDiscreteDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\Subscription\SlaveCoilDiscreteSubscriptionDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\SlaveCoilInputDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\Subscription\SlaveCoilInputSubscriptionDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\SlaveDataStoreDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\SlaveDeleteController.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

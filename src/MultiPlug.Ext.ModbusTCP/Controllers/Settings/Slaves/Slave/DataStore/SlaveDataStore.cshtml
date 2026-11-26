@@ -199,7 +199,7 @@ else
                                                 <td>
                                                     <div class="btn-group btn-fr">
                                                         <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-edit"></i></a>
-                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Home)inputregister/delete/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-trash"></i></a>
+                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)inputregister/delete/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-trash"></i></a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -224,219 +224,21 @@ else
     </section>
 </form>
 <script type="text/javascript" src="@Raw(Model.Context.Paths.Assets)js/jquery.dirty.min.js"></script>
-@*<script>
-
-    @if ( string.IsNullOrEmpty( Model.Extension.Model.Guid))
-    {
-        <text>$("form").dirty("setAsDirtyPermanent");</text>
+<script>
+    function ApplyDelete(theSelector) {
+        $(theSelector).on('click', '.delete-item', function (event) {
+            event.preventDefault();
+            var closesttr = $(this).closest("tr");
+            if (confirm("Are you sure you want to Delete?")) {
+                $.ajax({
+                    type: "POST",
+                    url: $(this).attr('href'),
+                    success: function () {
+                        closesttr.remove();
+                    }
+                });
+            }
+        });
     }
-
-        var writeSuggestionList = [];
-        var html1 = '<li><a class="WriteSuggestion" data-suggestiontext="';
-        var html2 = '" href="#">'
-        var html3 = '</a></li>';
-
-        @for (int j = 0; j < WriteSugestions.Length; j++)
-        {
-    @:writeSuggestionList.push(html1);
-    <text>writeSuggestionList.push('\</text>@WriteSugestions[j][0]<text>');</text>
-    @:writeSuggestionList.push(html2);
-    <text>writeSuggestionList.push('</text>@WriteSugestions[j][1]<text>');</text>
-    @:writeSuggestionList.push(html3);
-        }
-
-        writeSuggestionList = writeSuggestionList.join('');
-
-        function NewSubscription() {
-            return '<tr>\
-                <td class="span3">\
-                    <input name="WriteSubscriptionGuids" type="hidden" value="">\
-                    <input name="WriteSubscriptionIds" class="input-block-level mp-event-picker" type="text" value="">\
-                </td>\
-                <td class="span1">\
-                    <input type="hidden" name="WriteSubscriptionIgnoreDatas" value="false">\
-                    <input type="checkbox" name="WriteSubscriptionIgnoreDatas" value="true">\
-                </td>\
-                <td class="span2">\
-                    <div class="input-prepend">\
-                        <div class="btn-group">\
-                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
-                                <span class="caret">\
-                                </span>\
-                            </button>\
-                            <ul class="dropdown-menu">'
-            + writeSuggestionList +
-                            '</ul>\
-                        </div>\
-                        <input name="WriteSubscriptionWritePrefixs" class="span9" type="text" value="">\
-                    </div>\
-                </td>\
-                <td class="span2">\
-                    <div class="input-prepend">\
-                        <div class="btn-group">\
-                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
-                                <span class="caret">\
-                                </span>\
-                            </button>\
-                            <ul class="dropdown-menu">'
-            + writeSuggestionList +
-                            '</ul>\
-                        </div>\
-                        <input name="WriteSubscriptionWriteSeparators" class="span9" type="text" value="">\
-                    </div>\
-                </td>\
-                <td class="span2">\
-                    <div class="input-prepend">\
-                        <div class="btn-group">\
-                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
-                                <span class="caret">\
-                                </span>\
-                            </button>\
-                            <ul class="dropdown-menu">'
-            + writeSuggestionList +
-                            '</ul>\
-                        </div>\
-                        <input name="WriteSubscriptionWriteSuffixs" class="span9" type="text" value="">\
-                    </div>\
-                </td>\
-                <td class="span1">\
-                    <input type="hidden" name="WriteSubscriptionIsHexs" value="false">\
-                    <input type="checkbox" name="WriteSubscriptionIsHexs" value="true">\
-                </td>\
-                <td class="span1">\
-                    <a class="btn btn-red btn-deletesubscriptiontemp" href="#"><i class="icon-trash"></i></a>\
-                </td>\
-            </tr>'
-        }
-
-        $("#btn-subscription").click(function () {
-            $('#SubscriptionsTable tr:last').before(NewSubscription());
-
-            $(".btn-deletesubscriptiontemp").click(function (event) {
-                event.preventDefault();
-                $(this).closest("tr").remove();
-            });
-
-            applyWriteSuggestion();
-            applyMPEventPickerOnClick();
-            $("form").dirty("setAsDirty");
-        });
-
-        $(".btn-deletesubscription").click(function (event) {
-            event.preventDefault();
-            var theRow = $(this).closest("tr");
-            if (confirm("Delete the Subscription?")) {
-                $.post($(this).attr('href'), function (data) {
-
-                })
-                .done(function () {
-                    theRow.remove();
-                });
-            }
-        });
-
-        function applyWriteSuggestion() {
-            $('.WriteSuggestion').click(function (event) {
-                event.preventDefault();
-                var inputtext = $(this).closest(".input-prepend").find("input");
-                $(inputtext).val($(inputtext).val() + $(this).attr("data-suggestiontext"));
-                $("form").dirty("setAsDirty");
-            });
-        }
-
-        applyWriteSuggestion();
-
-        function newAllowElement() {
-            return '<li>\
-                <div class="control-group">\
-                    <div class="controls">\
-                        <div class="span10">\
-                            <input name="AllowedList" type="text" value="" class="input-block-level">\
-                        </div>\
-                        <div class="span2">\
-                            <button type="button" class="item btn btn-red delete-allow"><i class="icon-trash"></i></button>\
-                        </div>\
-                    </div>\
-                </div>\
-            </li>';
-        }
-
-        function ApplyAllowDelete(theSelector) {
-            $(theSelector).on('click', '.delete-allow', function () {
-                var id = $(this).attr('value');
-                var closestli = $(this).closest("li");
-                closestli.remove();
-                $("form").dirty("setAsDirty");
-            });
-        }
-
-        $('#NewAllow').on('click', function () {
-            $('#Allowed').append(newAllowElement());
-            var NewAllow = $('#Allowed li:last-child');
-            ApplyAllowDelete(NewAllow.find(':button'));
-            $("form").dirty("setAsDirty");
-        });
-
-        ApplyAllowDelete(document);
-
-        function NewPing() {
-            return '<tr>\
-                <td class="span6">\
-                    <div class="input-prepend input-block-level">\
-                        <div class="btn-group">\
-                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
-                                <span class="caret">\
-                                </span>\
-                            </button>\
-                            <ul class="dropdown-menu">'
-                + writeSuggestionList +
-                '</ul>\
-                        </div>\
-                        <input name="PingReads" class="span9" type="text" value="">\
-                    </div>\
-                </td>\
-                <td class="span5">\
-                    <div class="input-prepend input-block-level">\
-                        <div class="btn-group">\
-                            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" tabindex="-1">\
-                                <span class="caret">\
-                                </span>\
-                            </button>\
-                            <ul class="dropdown-menu">'
-                + writeSuggestionList +
-                '</ul>\
-                        </div>\
-                        <input name="PingWrites" class="span9" type="text" value="">\
-                    </div>\
-                </td>\
-                <td class="span1">\
-                    <a class="btn btn-red btn-deletepingtemp" href="#"><i class="icon-trash"></i></a>\
-                </td>\
-            </tr>'
-        }
-
-        $("#btn-ping").click(function () {
-            $('#PingsTable tr:last').before(NewPing());
-
-            $(".btn-deletepingtemp").click(function (event) {
-                event.preventDefault();
-                $(this).closest("tr").remove();
-            });
-
-            applyWriteSuggestion();
-            $("form").dirty("setAsDirty");
-        });
-
-        $(".btn-deleteping").click(function (event) {
-            event.preventDefault();
-            var theRow = $(this).closest("tr");
-            if (confirm("Delete the Echo Request?")) {
-                $.post($(this).attr('href'), function (data) {
-
-                })
-                .done(function () {
-                    theRow.remove();
-                });
-            }
-        });
-    </script>*@
+    ApplyDelete(document);
+</script>

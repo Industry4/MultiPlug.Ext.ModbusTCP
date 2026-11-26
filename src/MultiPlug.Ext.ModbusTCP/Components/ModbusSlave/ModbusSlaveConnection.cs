@@ -18,6 +18,11 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                 m_SlaveTcpListener = null;
             }
 
+            if(theDataStores.Length == 0)
+            {
+                return;
+            }
+
             IPAddress address = IPAddress.Parse(theIPAddress);
 
             m_SlaveTcpListener = new TcpListener(address, thePort.Value);

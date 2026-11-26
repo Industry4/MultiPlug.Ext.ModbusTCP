@@ -57,6 +57,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         internal void UpdateProperties(ModbusSlaveDataStore theNewProperties)
         {
             bool EventsUpdatedFlag = false;
+            bool SubsUpdatedFlag = false;
 
             if (theNewProperties.CoilDiscretes != null)
             {
@@ -76,6 +77,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                         Search = new ModbusSlaveCoilDiscrete(CoilDiscrete.Id);
                         Search.EventsUpdated += OnEventsUpdated;
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
+                        Search.BoolValueUpdated += OnCoilDiscreteBoolValueUpdated;
                         NewCoilDiscretes.Add(Search);
                     }
 
@@ -88,6 +90,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     list.AddRange(NewCoilDiscretes);
                     CoilDiscretes = list.ToArray();
                     EventsUpdatedFlag = true;
+                    SubsUpdatedFlag = true;
                 }
             }
 
@@ -108,6 +111,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 
                         Search = new ModbusSlaveCoilInput(CoilInput.Id);
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
+                        Search.BoolValueUpdated += OnCoilInputBoolValueUpdated;
                         NewCoilInputs.Add(Search);
                     }
 
@@ -127,6 +131,21 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 OnEventsUpdated();
             }
+
+            if(SubsUpdatedFlag)
+            {
+                OnSubscriptionsUpdated();
+            }
+        }
+
+        private void OnCoilInputBoolValueUpdated(ushort theStartAddress, bool isTrue)
+        {
+            Storage.CoilInputs.WritePoints(theStartAddress, new bool[] { isTrue });
+        }
+
+        private void OnCoilDiscreteBoolValueUpdated(ushort theStartAddress, bool isTrue)
+        {
+            Storage.CoilDiscretes.WritePoints(theStartAddress, new bool[] { isTrue });
         }
 
         private void OnSubscriptionsUpdated()
@@ -156,6 +175,47 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             if (Address != null && thePointAddress != null)
             {
                 return m_Connection.ReadCoilInputPoint(Address.Value, thePointAddress.Value);
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        internal bool Delete(ModbusSlaveCoilDiscrete theModbusSlaveCoilDiscrete)
+        {
+            ModbusSlaveCoilDiscrete CoilDiscrete = CoilDiscretes.FirstOrDefault(c => c.Id == theModbusSlaveCoilDiscrete.Id);
+
+            if (CoilDiscrete != null)
+            {
+                CoilDiscrete.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                CoilDiscrete.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                CoilDiscrete.BoolValueUpdated -= OnCoilDiscreteBoolValueUpdated;
+                var cd = CoilDiscretes.ToList();
+                cd.Remove(CoilDiscrete);
+                CoilDiscretes = cd.ToArray();
+                OnEventsUpdated();
+                OnSubscriptionsUpdated();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        internal bool Delete(ModbusSlaveCoilInput theModbusSlaveCoilInput)
+        {
+            ModbusSlaveCoilInput CoilInput = CoilInputs.FirstOrDefault(c => c.Id == theModbusSlaveCoilInput.Id);
+
+            if (CoilInput != null)
+            {
+                CoilInput.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                var ci = CoilInputs.ToList();
+                ci.Remove(CoilInput);
+                CoilInputs = ci.ToArray();
+                OnSubscriptionsUpdated();
+                return true;
             }
             else
             {
