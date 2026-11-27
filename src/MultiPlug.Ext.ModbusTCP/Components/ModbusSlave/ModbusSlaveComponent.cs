@@ -1,10 +1,9 @@
-﻿using MultiPlug.Base.Exchange;
+﻿using System;
+using System.Linq;
+using System.Collections.Generic;
 using MultiPlug.Base.Exchange.API;
 using MultiPlug.Ext.ModbusTCP.Components.Utils;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 {
@@ -16,6 +15,17 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         readonly ILoggingService m_LoggingService;
 
         readonly ModbusSlaveConnection Connection = new ModbusSlaveConnection();
+        private ModbusSlaveLogging m_Logging;
+
+        internal string LogEventId
+        {
+            get
+            {
+                return m_LoggingService.EventId;
+            }
+        }
+
+        internal string Log { get { return string.Join(Environment.NewLine, m_LoggingService.Read()) + Environment.NewLine; } }
 
         public ModbusSlaveComponent()
         {
@@ -25,10 +35,12 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         {
             Guid = theGuid;
             m_LoggingService = theLoggingService;
+            m_Logging = new ModbusSlaveLogging(theLoggingService);
 
             Port = 502;
             NICIndex = -1;
             DataStores = new ModbusSlaveDataStore[0];
+            LoggingLevel = 0;
         }
 
         internal void UpdateProperties(ModbusSlaveProperties theNewProperties)
@@ -48,6 +60,11 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 Port = theNewProperties.Port;
                 //ForceInitialise = true;
+            }
+            if (theNewProperties.LoggingLevel != null && theNewProperties.LoggingLevel != LoggingLevel)
+            {
+                m_Logging.SetLoggingLevel(LoggingLevel.Value, theNewProperties.LoggingLevel.Value, DataStores);
+                LoggingLevel = theNewProperties.LoggingLevel;
             }
 
             if (theNewProperties.NICIndex != null && theNewProperties.NICIndex != -1 && theNewProperties.NICIndex != NICIndex)
@@ -97,6 +114,8 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     }
 
                     DataStores = list.ToArray();
+                    m_Logging.SetLoggingLevel(0, LoggingLevel.Value, NewDataStores.ToArray());
+
                     EventsUpdated?.Invoke();
                     SubscriptionsUpdated?.Invoke();
                 }

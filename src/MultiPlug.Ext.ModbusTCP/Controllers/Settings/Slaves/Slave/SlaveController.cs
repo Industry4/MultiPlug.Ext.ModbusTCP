@@ -1,12 +1,13 @@
-﻿using System;
-using System.Linq;
-using System.Net;
-using MultiPlug.Base.Attribute;
+﻿using MultiPlug.Base.Attribute;
+using MultiPlug.Base.Exchange;
 using MultiPlug.Base.Http;
 using MultiPlug.Ext.ModbusTCP.Components.ModbusSlave;
 using MultiPlug.Ext.ModbusTCP.Components.Utils;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
 using MultiPlug.Ext.ModbusTCP.Models.Settings.Slave;
+using System;
+using System.Linq;
+using System.Net;
 
 namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave
 {
@@ -42,6 +43,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave
                     Port = Slave.Port.Value,
                     NICIndex = Slave.NICIndex.Value,
                     Datastores = Slave.DataStores,
+                    LoggingLevel = Slave.LoggingLevel.Value,
+                    Log = Slave.Log
                 };
             }
             else
@@ -55,6 +58,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave
                     Port = 512,
                     NICIndex = 0,
                     Datastores = new ModbusSlaveDataStore[0],
+                    LoggingLevel = 0,
+                    Log = string.Empty
                 };
             }
 
@@ -62,7 +67,11 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave
             {
                 Model = model,
                 Template = Templates.SettingsSlaveSetup,
-                HeadMarkUp = Templates.SettingsCss
+                HeadMarkUp = Templates.SettingsCss,
+                Subscriptions = Slave == null ? new Subscription[0] : new Subscription[]
+                {
+                    new Subscription { Guid = "LogEventId", Id = Slave.LogEventId },
+                }
             };
         }
 
@@ -80,6 +89,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave
                     IPAddress = LocalIPAddressList.Get()[theModel.NICIndex.Value],
                     NICIndex = theModel.NICIndex,
                     Port = theModel.Port,
+                    LoggingLevel = theModel.LoggingLevel
                 } });
 
                 return new Response

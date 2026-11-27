@@ -10,5 +10,7 @@ namespace MultiPlug.Ext.ModbusTCP.Models.Settings.Slave
         public int? Port { get; internal set; }
         public int? NICIndex { get; internal set; }
         public ModbusSlaveDataStore[] Datastores { get; internal set; }
+        public int LoggingLevel { get; internal set; }
+        public string Log { get; internal set; }
     }
 }

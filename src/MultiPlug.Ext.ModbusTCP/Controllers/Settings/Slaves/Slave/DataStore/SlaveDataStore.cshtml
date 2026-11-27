@@ -63,6 +63,7 @@
                                     <thead>
                                         <tr>
                                             <th>Address</th>
+                                            <th>Description</th>
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -71,6 +72,7 @@
                                         {
                                             <tr>
                                                 <td><a href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilDiscrete.Id">@CoilDiscrete.Address</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilDiscrete.Id">@CoilDiscrete.Event.Description</a></td>
                                                 <td>
                                                     <div class="btn-group btn-fr">
                                                         <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilDiscrete.Id"><i class="icon-edit"></i></a>
@@ -79,10 +81,11 @@
                                                 </td>
                                             </tr>
                                         }
-                                        <tr>
-                                            <td></td>
-                                            <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
-                                        </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)coildiscrete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
+                                    </tr>
                                     </tbody>
                                 </table>
 }
@@ -103,6 +106,7 @@ else
                                     <thead>
                                         <tr>
                                             <th>Address</th>
+                                            <th>Description</th>
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -111,6 +115,7 @@ else
                                         {
                                             <tr>
                                                 <td><a href="@Raw(Model.Context.Paths.Current)coilinput/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilInput.Id">@CoilInput.Address</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)coilinput/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilInput.Id">@CoilInput.Description</a></td>
                                                 <td>
                                                     <div class="btn-group btn-fr">
                                                         <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)coilinput?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@CoilInput.Id"><i class="icon-edit"></i></a>
@@ -120,6 +125,7 @@ else
                                             </tr>
                                         }
                                     <tr>
+                                        <td></td>
                                         <td></td>
                                         <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)coilinput/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
                                     </tr>
@@ -144,6 +150,7 @@ else
                                         <tr>
                                             <th>Start Address</th>
                                             <th>Points</th>
+                                            <th>Description</th>
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -153,6 +160,7 @@ else
                                             <tr>
                                                 <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Address</a></td>
                                                 <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Points</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Event.Description</a></td>
                                                 <td>
                                                     <div class="btn-group btn-fr">
                                                         <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-edit"></i></a>
@@ -162,6 +170,7 @@ else
                                             </tr>
                                         }
                                     <tr>
+                                        <td></td>
                                         <td></td>
                                         <td></td>
                                         <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>
@@ -187,6 +196,7 @@ else
                                         <tr>
                                             <th>Start Address</th>
                                             <th>Points</th>
+                                            <th>Description</th>
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -196,6 +206,7 @@ else
                                             <tr>
                                                 <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Address</a></td>
                                                 <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Points</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Description</a></td>
                                                 <td>
                                                     <div class="btn-group btn-fr">
                                                         <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-edit"></i></a>
@@ -205,6 +216,7 @@ else
                                             </tr>
                                         }
                                     <tr>
+                                        <td></td>
                                         <td></td>
                                         <td></td>
                                         <td><a class="btn btn-green btn-fr" href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address"><i class="icon-time icon-plus"></i></a></td>

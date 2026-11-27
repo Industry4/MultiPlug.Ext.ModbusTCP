@@ -60,6 +60,7 @@
     <Compile Include="Components\ModbusSlave\ModbusSlaveDataStore.cs" />
     <Compile Include="Components\ModbusSlave\ModbusSlaveHoldingRegister.cs" />
     <Compile Include="Components\ModbusSlave\ModbusSlaveInputRegister.cs" />
+    <Compile Include="Components\ModbusSlave\ModbusSlaveLogging.cs" />
     <Compile Include="Components\ModbusSlave\ModbusSlaveStorage.cs" />
     <Compile Include="Components\ModbusSlave\PointOperation.cs" />
     <Compile Include="Components\ModbusSlave\SparsePointSource.cs" />

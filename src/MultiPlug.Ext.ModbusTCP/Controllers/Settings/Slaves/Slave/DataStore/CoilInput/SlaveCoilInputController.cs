@@ -66,6 +66,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                     DataStore = DataStore.Address,
                     Guid = CoilInput.Id,
                     Address = CoilInput.Address,
+                    Description = CoilInput.Description,
                     SubscriptionGuid = CoilInput.Subscriptions.Select(s => s.Guid).ToArray(),
                     SubscriptionId = CoilInput.Subscriptions.Select(s => s.Id).ToArray(),
                     SubscriptionTrueValue = CoilInput.Subscriptions.Select(s => s.TrueValue).ToArray(),
@@ -82,6 +83,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                     DataStore = DataStore.Address,
                     Guid = Guid.NewGuid().ToString().Substring(0, 8),
                     Address = null,
+                    Description = string.Empty,
                     SubscriptionGuid = new string[0],
                     SubscriptionId = new string[0],
                     SubscriptionTrueValue = new string[0],
@@ -134,6 +136,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                                 new ModbusSlaveCoilInput()
                                 {
                                     Id = theModel.Guid,
+                                    Description = theModel.Description,
                                     Address = theModel.Address,
                                     Subscriptions = NewSubscriptions.ToArray()
                                 }

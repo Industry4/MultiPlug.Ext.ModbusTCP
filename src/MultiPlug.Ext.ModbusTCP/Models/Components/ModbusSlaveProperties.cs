@@ -20,6 +20,8 @@ namespace MultiPlug.Ext.ModbusTCP.Models.Components
         [DataMember]
         public int? NICIndex { get; set; }
         [DataMember]
+        public int? LoggingLevel { get; set; }
+        [DataMember]
         public ModbusSlaveDataStore[] DataStores { get; set; }
     }
 }

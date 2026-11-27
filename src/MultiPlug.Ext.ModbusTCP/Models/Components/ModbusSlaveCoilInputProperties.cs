@@ -8,6 +8,8 @@ namespace MultiPlug.Ext.ModbusTCP.Models.Components
         [DataMember]
         public string Id { get; set; }
         [DataMember]
+        public string Description { get; set; }
+        [DataMember]
         public ushort? Address { get; set; }
         [DataMember]
         public BoolSubscription[] Subscriptions { get; set; } = new BoolSubscription[0];

@@ -19,12 +19,18 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         internal ModbusSlaveCoilInput(string theId)
         {
             Id = theId;
+            Description = "Coil Input";
             Address = 0;
             Subscriptions = new BoolSubscription[0];
         }
 
         internal void UpdateProperties(ModbusSlaveCoilInput theNewProperties)
         {
+            if (theNewProperties.Description != null && Description != theNewProperties.Description)
+            {
+                Description = theNewProperties.Description;
+            }
+
             if (theNewProperties.Address != null && Address != theNewProperties.Address)
             {
                 Address = theNewProperties.Address;
