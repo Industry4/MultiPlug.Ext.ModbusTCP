@@ -42,7 +42,22 @@ namespace MultiPlug.Ext.ModbusTCP
         private void OnEventsUpdated()
         {
             List<Event> EventsList = new List<Event>();
-            Array.ForEach(Slaves, s => EventsList.AddRange(s.DataStores.SelectMany(ds => ds.CoilDiscretes.Select(cd => cd.Event))));
+
+            foreach(var Slave in Slaves)
+            {
+                foreach(var DataStore in Slave.DataStores)
+                {
+                    foreach(var CoilDiscrete in DataStore.CoilDiscretes)
+                    {
+                        EventsList.Add(CoilDiscrete.Event);
+                    }
+                    foreach (var HoldingRegister in DataStore.HoldingRegisters)
+                    {
+                        EventsList.Add(HoldingRegister.Event);
+                    }
+                }
+            }
+
             Events = EventsList.ToArray();
             EventsUpdated?.Invoke();
         }
@@ -50,8 +65,29 @@ namespace MultiPlug.Ext.ModbusTCP
         private void OnSubscriptionsUpdated()
         {
             List<Subscription> SubscriptionList = new List<Subscription>();
-            Array.ForEach(Slaves, s => SubscriptionList.AddRange(s.DataStores.SelectMany(ds => ds.CoilDiscretes.SelectMany(cd => cd.Subscriptions))));
-            Array.ForEach(Slaves, s => SubscriptionList.AddRange(s.DataStores.SelectMany(ds => ds.CoilInputs.SelectMany(cd => cd.Subscriptions))));
+
+            foreach (var Slave in Slaves)
+            {
+                foreach (var DataStore in Slave.DataStores)
+                {
+                    foreach (var CoilDiscrete in DataStore.CoilDiscretes)
+                    {
+                        SubscriptionList.AddRange(CoilDiscrete.Subscriptions);
+                    }
+                    foreach (var CoilInputs in DataStore.CoilInputs)
+                    {
+                        SubscriptionList.AddRange(CoilInputs.Subscriptions);
+                    }
+                    foreach (var HoldingRegister in DataStore.HoldingRegisters)
+                    {
+                        SubscriptionList.AddRange(HoldingRegister.Subscriptions);
+                    }
+                    foreach (var InputRegister in DataStore.InputRegisters)
+                    {
+                        SubscriptionList.AddRange(InputRegister.Subscriptions);
+                    }
+                }
+            }
             Subscriptions = SubscriptionList.ToArray();
             SubscriptionsUpdated?.Invoke();
         }
@@ -109,14 +145,15 @@ namespace MultiPlug.Ext.ModbusTCP
             }
         }
 
-        internal bool Delete(ModbusSlaveComponent modbusSlaveComponent)
+        internal bool Delete(ModbusSlaveComponent theModbusSlaveComponent)
         {
-            ModbusSlaveComponent ModbusSlave = Slaves.FirstOrDefault(c => c.Guid == modbusSlaveComponent.Guid);
+            ModbusSlaveComponent ModbusSlave = Slaves.FirstOrDefault(c => c.Guid == theModbusSlaveComponent.Guid);
 
             if(ModbusSlave != null)
             {
                 ModbusSlave.SubscriptionsUpdated -= OnSubscriptionsUpdated;
                 ModbusSlave.EventsUpdated -= OnEventsUpdated;
+                ModbusSlave.Destroy();
                 var s = Slaves.ToList();
                 s.Remove(ModbusSlave);
                 Slaves = s.ToArray();

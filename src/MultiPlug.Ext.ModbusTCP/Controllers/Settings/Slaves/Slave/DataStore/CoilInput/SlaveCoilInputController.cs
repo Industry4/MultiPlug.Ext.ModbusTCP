@@ -103,7 +103,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
         {
             if (theModel != null)
             {
-                string CoilDiscreteGuid = string.IsNullOrEmpty(theModel.Guid) ? Guid.NewGuid().ToString() : theModel.Guid;
+                string CoilInputGuid = string.IsNullOrEmpty(theModel.Guid) ? Guid.NewGuid().ToString() : theModel.Guid;
 
                 var NewSubscriptions = new List<Models.Exchange.BoolSubscription>();
 
@@ -135,7 +135,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                             {
                                 new ModbusSlaveCoilInput()
                                 {
-                                    Id = theModel.Guid,
+                                    Id = CoilInputGuid,
                                     Description = theModel.Description,
                                     Address = theModel.Address,
                                     Subscriptions = NewSubscriptions.ToArray()
@@ -149,7 +149,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                 return new Response
                 {
                     StatusCode = HttpStatusCode.Moved,
-                    Location = new Uri(Context.Referrer, Context.Referrer.AbsolutePath + "?id=" + theModel.Slave + "&ad=" + theModel.DataStore.ToString() + "&id2=" + CoilDiscreteGuid)
+                    Location = new Uri(Context.Referrer, Context.Referrer.AbsolutePath + "?id=" + theModel.Slave + "&ad=" + theModel.DataStore.ToString() + "&id2=" + CoilInputGuid)
                 };
             }
 

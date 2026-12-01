@@ -1,5 +1,4 @@
-﻿using System;
-using System.Net;
+﻿using System.Net;
 using System.Net.Sockets;
 using NModbus;
 
@@ -10,15 +9,20 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         private TcpListener m_SlaveTcpListener = null;
         private IModbusTcpSlaveNetwork m_SlaveNetwork = null;
 
-        internal void Connect(ModbusSlaveDataStore[] theDataStores, int? theNicIndex, string theIPAddress, int? thePort)
+        internal void Close()
         {
-            if(m_SlaveTcpListener != null )
+            if (m_SlaveTcpListener != null)
             {
                 m_SlaveTcpListener.Stop();
                 m_SlaveTcpListener = null;
             }
+        }
 
-            if(theDataStores.Length == 0)
+        internal void Connect(ModbusSlaveDataStore[] theDataStores, int? theNicIndex, string theIPAddress, int? thePort)
+        {
+            Close();
+
+            if (theDataStores.Length == 0)
             {
                 return;
             }

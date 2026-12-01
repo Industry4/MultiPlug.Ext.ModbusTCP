@@ -142,17 +142,34 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 DataStore.EventsUpdated -= OnEventsUpdated;
                 DataStore.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                DataStore.Destroy();
                 var ds = DataStores.ToList();
                 ds.Remove(DataStore);
                 DataStores = ds.ToArray();
                 OnEventsUpdated();
                 OnSubscriptionsUpdated();
+                Connection.Connect(DataStores, NICIndex, IPAddress, Port);
                 return true;
             }
             else
             {
                 return false;
             }
+        }
+
+        internal void Destroy()
+        {
+            Connection.Close();
+            m_LoggingService.Delete();
+
+            foreach (var DataStore in DataStores)
+            {
+                DataStore.EventsUpdated -= OnEventsUpdated;
+                DataStore.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                DataStore.Destroy();
+            }
+
+            DataStores = new ModbusSlaveDataStore[0];
         }
     }
 }

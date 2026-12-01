@@ -75,13 +75,16 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                         }
 
                         Search = new ModbusSlaveCoilDiscrete(CoilDiscrete.Id);
+                        Search.UpdateProperties(CoilDiscrete);
                         Search.EventsUpdated += OnEventsUpdated;
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
                         Search.BoolValueUpdated += OnCoilDiscreteBoolValueUpdated;
                         NewCoilDiscretes.Add(Search);
                     }
-
-                    Search.UpdateProperties(CoilDiscrete);
+                    else
+                    {
+                        Search.UpdateProperties(CoilDiscrete);
+                    }
                 }
 
                 if (NewCoilDiscretes.Count() > 0)
@@ -110,12 +113,15 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                         }
 
                         Search = new ModbusSlaveCoilInput(CoilInput.Id);
+                        Search.UpdateProperties(CoilInput);
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
                         Search.BoolValueUpdated += OnCoilInputBoolValueUpdated;
                         NewCoilInputs.Add(Search);
                     }
-
-                    Search.UpdateProperties(CoilInput);
+                    else
+                    {
+                        Search.UpdateProperties(CoilInput);
+                    }
                 }
 
                 if (NewCoilInputs.Count() > 0)
@@ -127,7 +133,79 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                 }
             }
 
-            if(EventsUpdatedFlag)
+            if (theNewProperties.HoldingRegisters != null)
+            {
+                List<ModbusSlaveHoldingRegister> NewHoldingRegisters = new List<ModbusSlaveHoldingRegister>();
+
+                foreach (ModbusSlaveHoldingRegister HoldingRegister in theNewProperties.HoldingRegisters)
+                {
+                    ModbusSlaveHoldingRegister Search = HoldingRegisters.FirstOrDefault(ds => ds.Id == HoldingRegister.Id);
+
+                    if (Search == null)
+                    {
+                        if (HoldingRegister.Address == null || HoldingRegister.Points == null)
+                        {
+                            continue;
+                        }
+
+                        Search = new ModbusSlaveHoldingRegister(HoldingRegister.Id);
+                        Search.UpdateProperties(HoldingRegister);
+                        Search.EventsUpdated += OnEventsUpdated;
+                        Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
+                        NewHoldingRegisters.Add(Search);
+                    }
+                    else
+                    {
+                        Search.UpdateProperties(HoldingRegister);
+                    }
+                }
+
+                if (NewHoldingRegisters.Count() > 0)
+                {
+                    var list = HoldingRegisters.ToList();
+                    list.AddRange(NewHoldingRegisters);
+                    HoldingRegisters = list.ToArray();
+                    EventsUpdatedFlag = true;
+                    SubsUpdatedFlag = true;
+                }
+            }
+
+            if (theNewProperties.InputRegisters != null)
+            {
+                List<ModbusSlaveInputRegister> NewInputRegisters = new List<ModbusSlaveInputRegister>();
+
+                foreach (ModbusSlaveInputRegister InputRegister in theNewProperties.InputRegisters)
+                {
+                    ModbusSlaveInputRegister Search = InputRegisters.FirstOrDefault(ds => ds.Id == InputRegister.Id);
+
+                    if (Search == null)
+                    {
+                        if (InputRegister.Address == null || InputRegister.Points == null)
+                        {
+                            continue;
+                        }
+
+                        Search = new ModbusSlaveInputRegister(InputRegister.Id);
+                        Search.UpdateProperties(InputRegister);
+                        Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
+                        NewInputRegisters.Add(Search);
+                    }
+                    else
+                    {
+                        Search.UpdateProperties(InputRegister);
+                    }
+                }
+
+                if (NewInputRegisters.Count() > 0)
+                {
+                    var list = InputRegisters.ToList();
+                    list.AddRange(NewInputRegisters);
+                    InputRegisters = list.ToArray();
+                    EventsUpdatedFlag = true;
+                }
+            }
+
+            if (EventsUpdatedFlag)
             {
                 OnEventsUpdated();
             }
@@ -189,7 +267,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             if (CoilDiscrete != null)
             {
                 CoilDiscrete.SubscriptionsUpdated -= OnSubscriptionsUpdated;
-                CoilDiscrete.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                CoilDiscrete.EventsUpdated -= OnEventsUpdated;
                 CoilDiscrete.BoolValueUpdated -= OnCoilDiscreteBoolValueUpdated;
                 var cd = CoilDiscretes.ToList();
                 cd.Remove(CoilDiscrete);
@@ -221,6 +299,76 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 return false;
             }
+        }
+
+        internal bool Delete(ModbusSlaveHoldingRegister theModbusSlaveCoilDiscrete)
+        {
+            ModbusSlaveHoldingRegister HoldingRegister = HoldingRegisters.FirstOrDefault(c => c.Id == theModbusSlaveCoilDiscrete.Id);
+
+            if (HoldingRegister != null)
+            {
+                HoldingRegister.EventsUpdated -= OnEventsUpdated;
+                HoldingRegister.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                var cd = HoldingRegisters.ToList();
+                cd.Remove(HoldingRegister);
+                HoldingRegisters = cd.ToArray();
+                OnEventsUpdated();
+                OnSubscriptionsUpdated();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        internal bool Delete(ModbusSlaveInputRegister theModbusSlaveCoilDiscrete)
+        {
+            ModbusSlaveInputRegister InputRegister = InputRegisters.FirstOrDefault(c => c.Id == theModbusSlaveCoilDiscrete.Id);
+
+            if (InputRegister != null)
+            {
+                InputRegister.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                var cd = InputRegisters.ToList();
+                cd.Remove(InputRegister);
+                InputRegisters = cd.ToArray();
+                OnSubscriptionsUpdated();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        internal void Destroy()
+        {
+            foreach (var CoilDiscrete in CoilDiscretes)
+            {
+                CoilDiscrete.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                CoilDiscrete.EventsUpdated -= OnEventsUpdated;
+                CoilDiscrete.BoolValueUpdated -= OnCoilDiscreteBoolValueUpdated;
+            }
+            CoilDiscretes = new ModbusSlaveCoilDiscrete[0];
+
+            foreach (var CoilInput in CoilInputs)
+            {
+                CoilInput.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+            }
+            CoilInputs = new ModbusSlaveCoilInput[0];
+
+            foreach (var HoldingRegister in HoldingRegisters)
+            {
+                HoldingRegister.EventsUpdated -= OnEventsUpdated;
+                HoldingRegister.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+            }
+            HoldingRegisters = new ModbusSlaveHoldingRegister[0];
+
+            foreach (var InputRegister in InputRegisters)
+            {
+                InputRegister.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+            }
+            InputRegisters = new ModbusSlaveInputRegister[0];
         }
     }
 }

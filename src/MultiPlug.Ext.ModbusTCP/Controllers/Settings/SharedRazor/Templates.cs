@@ -16,5 +16,9 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings
         internal const string SettingsSlaveCoilDiscreteSubscription = "ModbusTCP_Settings_SlaveCoilDiscreteSubscription";
         internal const string SettingsSlaveCoilInput = "ModbusTCP_Settings_SlaveCoilInput";
         internal const string SettingsSlaveCoilInputSubscription = "ModbusTCP_Settings_SlaveCoilInputSubscription";
+        internal const string SettingsSlaveHoldingRegister = "ModbusTCP_Settings_SlaveHoldingRegister";
+        internal const string SettingsSlaveHoldingRegisterSubscription = "ModbusTCP_Settings_SlaveHoldingRegisterSubscription";
+        internal const string SettingsSlaveInputRegister = "ModbusTCP_Settings_SlaveInputRegister";
+        internal const string SettingsSlaveInputRegisterSubscription = "ModbusTCP_Settings_SlaveInputRegisterSubscription";
     }
 }

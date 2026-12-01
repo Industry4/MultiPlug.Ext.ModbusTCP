@@ -127,8 +127,20 @@
   <data name="SettingsAbout" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Controllers\Settings\About\SettingsAbout.cshtml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+  <data name="SettingsHoldingRegister" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\HoldingRegister.cshtml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="SettingsHoldingRegisterSubscription" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\Subscription\HoldingRegisterSubscription.cshtml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
   <data name="SettingsHome" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Controllers\Settings\Home\Home.cshtml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="SettingsInputRegister" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Controllers\Settings\Slaves\Slave\DataStore\InputRegister\InputRegister.cshtml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="SettingsInputRegisterSubscription" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Controllers\Settings\Slaves\Slave\DataStore\InputRegister\Subscription\InputRegisterSubscription.cshtml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="SettingsMasters" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Controllers\Settings\Masters\Masters.cshtml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>

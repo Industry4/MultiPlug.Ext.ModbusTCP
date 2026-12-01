@@ -143,7 +143,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                             {
                                 new ModbusSlaveCoilDiscrete()
                                 {
-                                    Id = theModel.Guid,
+                                    Id = CoilDiscreteGuid,
                                     Address = theModel.Address,
                                     Event = new Models.Exchange.BoolEvent
                                     {

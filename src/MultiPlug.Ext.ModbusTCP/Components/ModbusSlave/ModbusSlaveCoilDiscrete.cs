@@ -24,7 +24,10 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         {
             Id = theId;
             Address = 0;
-            Event = new BoolEvent();
+            Event = new BoolEvent()
+            {
+                Guid = Guid.NewGuid().ToString()
+            };
             Subscriptions = new BoolSubscription[0];
         }
 

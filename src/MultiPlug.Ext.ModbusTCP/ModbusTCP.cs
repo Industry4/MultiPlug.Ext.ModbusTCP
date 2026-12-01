@@ -65,7 +65,11 @@ namespace MultiPlug.Ext.ModbusTCP
                     new RazorTemplate(Templates.SettingsSlaveCoilDiscrete, Resources.SettingsSlaveCoilDiscrete),
                     new RazorTemplate(Templates.SettingsSlaveCoilDiscreteSubscription, Resources.SettingsSlaveCoilDiscreteSubscription),
                     new RazorTemplate(Templates.SettingsSlaveCoilInput, Resources.SettingsSlaveCoilInput),
-                    new RazorTemplate(Templates.SettingsSlaveCoilInputSubscription, Resources.SettingsSlaveCoilInputSubscription)
+                    new RazorTemplate(Templates.SettingsSlaveCoilInputSubscription, Resources.SettingsSlaveCoilInputSubscription),
+                    new RazorTemplate(Templates.SettingsSlaveHoldingRegister, Resources.SettingsHoldingRegister),
+                    new RazorTemplate(Templates.SettingsSlaveHoldingRegisterSubscription, Resources.SettingsHoldingRegisterSubscription),
+                    new RazorTemplate(Templates.SettingsSlaveInputRegister, Resources.SettingsInputRegister),
+                    new RazorTemplate(Templates.SettingsSlaveInputRegisterSubscription, Resources.SettingsInputRegisterSubscription)
                 };
             }
         }

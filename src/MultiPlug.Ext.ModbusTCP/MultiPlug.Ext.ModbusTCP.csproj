@@ -79,8 +79,20 @@
     <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\Subscription\SlaveCoilDiscreteSubscriptionDeleteController.cs" />
     <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\SlaveCoilInputDeleteController.cs" />
     <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\Subscription\SlaveCoilInputSubscriptionDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\HoldingRegisterController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\HoldingRegisterDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\Subscription\HoldingRegisterSubscriptionController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\Subscription\HoldingRegisterSubscriptionDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\InputRegisterController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\InputRegisterDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\Subscription\InputRegisterSubscriptionController.cs" />
+    <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\Subscription\InputRegisterSubscriptionDeleteController.cs" />
     <Compile Include="Controllers\Settings\Slaves\Slave\DataStore\SlaveDataStoreDeleteController.cs" />
     <Compile Include="Controllers\Settings\Slaves\Slave\SlaveDeleteController.cs" />
+    <Compile Include="Models\Components\ModbusSlaveHoldingRegisterProperties.cs" />
+    <Compile Include="Models\Components\ModbusSlaveInputRegisterProperties.cs" />
+    <Compile Include="Models\Settings\Slave\SlaveHoldingRegisterModel.cs" />
+    <Compile Include="Models\Settings\Slave\SlaveInputRegisterModel.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -127,6 +139,10 @@
     <None Include="Controllers\Settings\Slaves\Slave\DataStore\CoilDiscrete\Subscription\SlaveCoilDiscreteSubscription.cshtml" />
     <None Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\SlaveCoilInput.cshtml" />
     <None Include="Controllers\Settings\Slaves\Slave\DataStore\CoilInput\Subscription\SlaveCoilInputSubscription.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\HoldingRegister.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\Subscription\HoldingRegisterSubscription.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\InputRegister.cshtml" />
+    <None Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\Subscription\InputRegisterSubscription.cshtml" />
     <None Include="Controllers\Settings\Slaves\Slave\DataStore\SlaveDataStore.cshtml" />
     <None Include="Controllers\Settings\Slaves\Slave\Slave.cshtml" />
     <None Include="packages.config" />
@@ -137,10 +153,7 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Controllers\Settings\Slaves\Slave\DataStore\HoldingRegister\" />
-    <Folder Include="Controllers\Settings\Slaves\Slave\DataStore\InputRegister\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="Controllers\Assets\Resources\Css\modbus.css" />
     <Content Include="Controllers\Assets\Resources\Image\modbus.png" />

@@ -155,16 +155,16 @@ else
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach (var Datastore in @Model.Extension.Model.HoldingRegisters)
+                                        @foreach (var HoldingRegister in @Model.Extension.Model.HoldingRegisters)
                                         {
                                             <tr>
-                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Address</a></td>
-                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Points</a></td>
-                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Event.Description</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@HoldingRegister.Id">@HoldingRegister.Address</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@HoldingRegister.Id">@HoldingRegister.Points</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@HoldingRegister.Id">@HoldingRegister.Event.Description</a></td>
                                                 <td>
                                                     <div class="btn-group btn-fr">
-                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-edit"></i></a>
-                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)holdingregister/delete/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-trash"></i></a>
+                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)holdingregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@HoldingRegister.Id"><i class="icon-edit"></i></a>
+                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)holdingregister/delete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@HoldingRegister.Id"><i class="icon-trash"></i></a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -201,16 +201,16 @@ else
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach (var Datastore in @Model.Extension.Model.InputRegisters)
+                                        @foreach (var InputRegister in @Model.Extension.Model.InputRegisters)
                                         {
                                             <tr>
-                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Address</a></td>
-                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Points</a></td>
-                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address">@Datastore.Description</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@InputRegister.Id">@InputRegister.Address</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@InputRegister.Id">@InputRegister.Points</a></td>
+                                                <td><a href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@InputRegister.Id">@InputRegister.Description</a></td>
                                                 <td>
                                                     <div class="btn-group btn-fr">
-                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-edit"></i></a>
-                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)inputregister/delete/?id=@Model.Extension.Model.Guid&ad=@Datastore.Address"><i class="icon-trash"></i></a>
+                                                        <a class="btn btn-blue" href="@Raw(Model.Context.Paths.Current)inputregister/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@InputRegister.Id"><i class="icon-edit"></i></a>
+                                                        <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)inputregister/delete/?id=@Model.Extension.Model.Guid&ad=@Model.Extension.Model.Address&id2=@InputRegister.Id"><i class="icon-trash"></i></a>
                                                     </div>
                                                 </td>
                                             </tr>

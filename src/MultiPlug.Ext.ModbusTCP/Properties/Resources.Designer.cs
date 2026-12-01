@@ -103,6 +103,53 @@ namespace MultiPlug.Ext.ModbusTCP.Properties {
         /// <summary>
         ///   Looks up a localized string similar to @model MultiPlug.Base.Http.EdgeApp
         ///
+        ///@functions
+        ///{
+        ///    string isEnabled(bool theValue)
+        ///    {
+        ///        return (theValue) ? &quot;checked&quot; : &quot;&quot;;
+        ///    }
+        ///    string DrawTickCross(bool theValue)
+        ///    {
+        ///        return (theValue) ? &quot;&lt;i class=\&quot;icon-ok icon-large\&quot;&gt;&lt;/i&gt;&quot; : &quot;&lt;i class=\&quot;icon-remove icon-large\&quot;&gt;&lt;/i&gt;&quot;;
+        ///    }
+        ///}
+        ///
+        ///&lt;form action=&quot;&quot; method=&quot;post&quot; accept-charset=&quot;utf-8&quot; enctype=&quot;application/x-www-form-urlencoded&quot; autocomplete=&quot;off&quot;&gt;
+        ///    &lt;div class=&quot;row-fluid&quot; style=&quot;position:sticky; top: 41px; z-index:  [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string SettingsHoldingRegister {
+            get {
+                return ResourceManager.GetString("SettingsHoldingRegister", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to @model MultiPlug.Base.Http.EdgeApp
+        ///
+        ///@functions
+        ///{
+        ///    string DrawTickCross(bool theValue)
+        ///    {
+        ///        return (theValue) ? &quot;&lt;i class=\&quot;icon-ok icon-large\&quot;&gt;&lt;/i&gt;&quot; : &quot;&lt;i class=\&quot;icon-remove icon-large\&quot;&gt;&lt;/i&gt;&quot;;
+        ///    }
+        ///}
+        ///
+        ///&lt;form action=&quot;&quot; method=&quot;post&quot; accept-charset=&quot;utf-8&quot; enctype=&quot;application/x-www-form-urlencoded&quot; autocomplete=&quot;off&quot;&gt;
+        ///    &lt;div class=&quot;row-fluid&quot; style=&quot;position:sticky; top: 41px; z-index: 1;&quot;&gt;
+        ///        &lt;div class=&quot;box&quot;&gt;
+        ///            &lt;div class=&quot;span2&quot;&gt;
+        ///                &lt;a href=&quot;@Raw( [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string SettingsHoldingRegisterSubscription {
+            get {
+                return ResourceManager.GetString("SettingsHoldingRegisterSubscription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to @model MultiPlug.Base.Http.EdgeApp
+        ///
         ///&lt;div class=&quot;row-fluid&quot;&gt;
         ///    &lt;div class=&quot;box&quot;&gt;
         ///        &lt;div class=&quot;span2&quot;&gt;
@@ -120,6 +167,53 @@ namespace MultiPlug.Ext.ModbusTCP.Properties {
         internal static string SettingsHome {
             get {
                 return ResourceManager.GetString("SettingsHome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to @model MultiPlug.Base.Http.EdgeApp
+        ///
+        ///@functions
+        ///{
+        ///    string isEnabled(bool theValue)
+        ///    {
+        ///        return (theValue) ? &quot;checked&quot; : &quot;&quot;;
+        ///    }
+        ///    string DrawTickCross(bool theValue)
+        ///    {
+        ///        return (theValue) ? &quot;&lt;i class=\&quot;icon-ok icon-large\&quot;&gt;&lt;/i&gt;&quot; : &quot;&lt;i class=\&quot;icon-remove icon-large\&quot;&gt;&lt;/i&gt;&quot;;
+        ///    }
+        ///}
+        ///
+        ///&lt;form action=&quot;&quot; method=&quot;post&quot; accept-charset=&quot;utf-8&quot; enctype=&quot;application/x-www-form-urlencoded&quot; autocomplete=&quot;off&quot;&gt;
+        ///    &lt;div class=&quot;row-fluid&quot; style=&quot;position:sticky; top: 41px; z-index:  [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string SettingsInputRegister {
+            get {
+                return ResourceManager.GetString("SettingsInputRegister", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to @model MultiPlug.Base.Http.EdgeApp
+        ///
+        ///@functions
+        ///{
+        ///    string DrawTickCross(bool theValue)
+        ///    {
+        ///        return (theValue) ? &quot;&lt;i class=\&quot;icon-ok icon-large\&quot;&gt;&lt;/i&gt;&quot; : &quot;&lt;i class=\&quot;icon-remove icon-large\&quot;&gt;&lt;/i&gt;&quot;;
+        ///    }
+        ///}
+        ///
+        ///&lt;form action=&quot;&quot; method=&quot;post&quot; accept-charset=&quot;utf-8&quot; enctype=&quot;application/x-www-form-urlencoded&quot; autocomplete=&quot;off&quot;&gt;
+        ///    &lt;div class=&quot;row-fluid&quot; style=&quot;position:sticky; top: 41px; z-index: 1;&quot;&gt;
+        ///        &lt;div class=&quot;box&quot;&gt;
+        ///            &lt;div class=&quot;span2&quot;&gt;
+        ///                &lt;a href=&quot;@Raw( [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string SettingsInputRegisterSubscription {
+            get {
+                return ResourceManager.GetString("SettingsInputRegisterSubscription", resourceCulture);
             }
         }
         
@@ -199,13 +293,16 @@ namespace MultiPlug.Ext.ModbusTCP.Properties {
         ///    {
         ///        return (theValue) ? &quot;checked&quot; : &quot;&quot;;
         ///    }
+        ///
+        ///    string isCurrentLoggingLevel(int theCurrentLevel, int theLevel)
+        ///    {
+        ///        return (theCurrentLevel == theLevel) ? &quot;selected&quot; : &quot;&quot;;
+        ///    }
         ///}
         ///
         ///&lt;form action=&quot;&quot; method=&quot;post&quot; accept-charset=&quot;utf-8&quot; enctype=&quot;application/x-www-form-urlencoded&quot; autocomplete=&quot;off&quot;&gt;
         ///    &lt;div class=&quot;row-fluid&quot; style=&quot;position:sticky; top: 41px; z-index: 1;&quot;&gt;
-        ///        &lt;div class=&quot;box&quot;&gt;
-        ///            &lt;div class=&quot;span2&quot;&gt;
-        ///                &lt;a href=&quot;@Raw(Model.Context.Paths.Home)&quot;&gt;&lt;img alt=&quot;Modbus Logo&quot; src=&quot;@Raw(Model.Context [rest of string was truncated]&quot;;.
+        ///        &lt;div  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string SettingsSlave {
             get {

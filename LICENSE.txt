@@ -1,6 +1,11 @@
 MIT License
 
+MultiPlug.Ext.ModbusTCP - https://github.com/Industry4/MultiPlug.Ext.ModbusTCP
 Copyright (c) 2026 4IR.UK British Systems
+
+Third-party software:
+NModbus - https://github.com/NModbus/NModbus
+Copyright (c) 2006 Scott Alexander, 2015 Dmitry Turin
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
