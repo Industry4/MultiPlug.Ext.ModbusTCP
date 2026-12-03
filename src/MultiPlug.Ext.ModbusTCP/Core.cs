@@ -102,7 +102,7 @@ namespace MultiPlug.Ext.ModbusTCP
 
         internal void Shutdown()
         {
-            //Array.ForEach(SocketEndpoints, s => s.Shutdown());
+            Array.ForEach(Slaves, s => s.Shutdown());
             //Array.ForEach(SocketClients, s => s.Shutdown());
         }
 

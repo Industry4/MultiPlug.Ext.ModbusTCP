@@ -71,7 +71,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.In
                     SubscriptionGuid = InputRegister.Subscriptions.Select(s => s.Guid).ToArray(),
                     SubscriptionId = InputRegister.Subscriptions.Select(s => s.Id).ToArray(),
                     SubscriptionConnected = InputRegister.Subscriptions.Select(s => s.Connected).ToArray(),
-                    //CurrentValue = string.Empty
+                    CurrentValue = InputRegister.CurrentValue
                 };
             }
             else
@@ -87,6 +87,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.In
                     SubscriptionGuid = new string[0],
                     SubscriptionId = new string[0],
                     SubscriptionConnected = new bool[0],
+                    CurrentValue = string.Empty
                 };
             }
 

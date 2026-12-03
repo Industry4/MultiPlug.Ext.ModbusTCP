@@ -32,23 +32,49 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 if (args.Operation == PointOperation.Write)
                 {
-                    var CoilDiscrete = CoilDiscretes.FirstOrDefault(cd => cd.Address == args.StartingAddress);
+                    var WriteStart = args.StartingAddress;
+                    var WriteEnd = WriteStart + (args.Points.Length - 1);
 
-                    if (CoilDiscrete != null)
+                    var Search = CoilDiscretes.Where(HoldingRegister =>
                     {
-                        CoilDiscrete.SetValue(args.Points[0]);
+                        var CoilDiscreteEnd = HoldingRegister.Address/* + HoldingRegister.Points*/;
+
+                        return HoldingRegister.Address <= WriteEnd && WriteStart <= CoilDiscreteEnd;
+                    });
+
+                    foreach (var CoilDiscrete in Search)
+                    {
+                        //CoilDiscrete.Write(Storage);
+                        CoilDiscrete.OnExternalWrite(args.Points[0]);
                     }
+
+                    //var CoilDiscrete = CoilDiscretes.FirstOrDefault(cd => cd.Address == args.StartingAddress);
+
+                    //if (CoilDiscrete != null)
+                    //{
+                    //    CoilDiscrete.SetValue(args.Points[0]);
+                    //}
                 }
             };
             Storage.HoldingRegisters.StorageOperationOccurred += (sender, args) =>
             {
                 if (args.Operation == PointOperation.Write)
                 {
-                    var HoldingRegister = HoldingRegisters.FirstOrDefault(cd => cd.Address == args.StartingAddress);
+                    var WriteStart = args.StartingAddress;
+                    var WriteEnd = WriteStart + (args.Points.Length - 1);
 
-                    if (HoldingRegister != null)
+                   // var HoldingRegister = HoldingRegisters.FirstOrDefault(cd => cd.Address == args.StartingAddress);
+
+                    var Search = HoldingRegisters.Where(HoldingRegister =>
                     {
-                        HoldingRegister.SetValue(args.Points);
+                        var HoldingRegisterEnd = HoldingRegister.Address + (HoldingRegister.Points - 1);
+
+                        return HoldingRegister.Address <= WriteEnd && WriteStart <= HoldingRegisterEnd;
+                    });
+
+                    foreach(var HoldingRegister in Search)
+                    {
+                        HoldingRegister.OnExternalWrite();
                     }
                 }
             };
@@ -74,11 +100,10 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                             continue;
                         }
 
-                        Search = new ModbusSlaveCoilDiscrete(CoilDiscrete.Id);
+                        Search = new ModbusSlaveCoilDiscrete(CoilDiscrete.Id, Storage);
                         Search.UpdateProperties(CoilDiscrete);
                         Search.EventsUpdated += OnEventsUpdated;
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
-                        Search.BoolValueUpdated += OnCoilDiscreteBoolValueUpdated;
                         NewCoilDiscretes.Add(Search);
                     }
                     else
@@ -112,10 +137,9 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                             continue;
                         }
 
-                        Search = new ModbusSlaveCoilInput(CoilInput.Id);
+                        Search = new ModbusSlaveCoilInput(CoilInput.Id, Storage);
                         Search.UpdateProperties(CoilInput);
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
-                        Search.BoolValueUpdated += OnCoilInputBoolValueUpdated;
                         NewCoilInputs.Add(Search);
                     }
                     else
@@ -148,7 +172,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                             continue;
                         }
 
-                        Search = new ModbusSlaveHoldingRegister(HoldingRegister.Id);
+                        Search = new ModbusSlaveHoldingRegister(HoldingRegister.Id, Storage);
                         Search.UpdateProperties(HoldingRegister);
                         Search.EventsUpdated += OnEventsUpdated;
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
@@ -185,7 +209,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                             continue;
                         }
 
-                        Search = new ModbusSlaveInputRegister(InputRegister.Id);
+                        Search = new ModbusSlaveInputRegister(InputRegister.Id, Storage);
                         Search.UpdateProperties(InputRegister);
                         Search.SubscriptionsUpdated += OnSubscriptionsUpdated;
                         NewInputRegisters.Add(Search);
@@ -214,16 +238,6 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 OnSubscriptionsUpdated();
             }
-        }
-
-        private void OnCoilInputBoolValueUpdated(ushort theStartAddress, bool isTrue)
-        {
-            Storage.CoilInputs.WritePoints(theStartAddress, new bool[] { isTrue });
-        }
-
-        private void OnCoilDiscreteBoolValueUpdated(ushort theStartAddress, bool isTrue)
-        {
-            Storage.CoilDiscretes.WritePoints(theStartAddress, new bool[] { isTrue });
         }
 
         private void OnSubscriptionsUpdated()
@@ -268,7 +282,6 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 CoilDiscrete.SubscriptionsUpdated -= OnSubscriptionsUpdated;
                 CoilDiscrete.EventsUpdated -= OnEventsUpdated;
-                CoilDiscrete.BoolValueUpdated -= OnCoilDiscreteBoolValueUpdated;
                 var cd = CoilDiscretes.ToList();
                 cd.Remove(CoilDiscrete);
                 CoilDiscretes = cd.ToArray();
@@ -347,7 +360,6 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 CoilDiscrete.SubscriptionsUpdated -= OnSubscriptionsUpdated;
                 CoilDiscrete.EventsUpdated -= OnEventsUpdated;
-                CoilDiscrete.BoolValueUpdated -= OnCoilDiscreteBoolValueUpdated;
             }
             CoilDiscretes = new ModbusSlaveCoilDiscrete[0];
 

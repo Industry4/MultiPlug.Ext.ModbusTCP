@@ -73,7 +73,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Ho
                     SubscriptionGuid = HoldingRegister.Subscriptions.Select(s => s.Guid).ToArray(),
                     SubscriptionId = HoldingRegister.Subscriptions.Select(s => s.Id).ToArray(),
                     SubscriptionConnected = HoldingRegister.Subscriptions.Select(s => s.Connected).ToArray(),
-                    CurrentValue = DataStore.ReadCoilDiscrete(HoldingRegister.Address)
+                    CurrentValue = HoldingRegister.CurrentValue
                 };
             }
             else
@@ -91,6 +91,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Ho
                     SubscriptionGuid = new string[0],
                     SubscriptionId = new string[0],
                     SubscriptionConnected = new bool[0],
+                    CurrentValue = string.Empty
                 };
             }
 

@@ -12,7 +12,7 @@ namespace MultiPlug.Ext.ModbusTCP.Models.Settings.Slave
         public string[] SubscriptionGuid { get; internal set; }
         public string[] SubscriptionId { get; internal set; }
         public bool[] SubscriptionConnected { get; internal set; }
-        public bool CurrentValue { get; internal set; }
+        public string CurrentValue { get; internal set; }
         public string Description { get; internal set; }
     }
 }

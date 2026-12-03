@@ -9,16 +9,18 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     public class ModbusSlaveCoilInput : ModbusSlaveCoilInputProperties
     {
         internal event Action SubscriptionsUpdated;
-        internal event Action<ushort, bool> BoolValueUpdated;
+
+        private ModbusSlaveStorage m_Storage;
 
         public ModbusSlaveCoilInput()
         {
             // For Serialization
         }
 
-        internal ModbusSlaveCoilInput(string theId)
+        internal ModbusSlaveCoilInput(string theId, ModbusSlaveStorage theStorage)
         {
             Id = theId;
+            m_Storage = theStorage;
             Description = "Coil Input";
             Address = 0;
             Subscriptions = new BoolSubscription[0];
@@ -90,7 +92,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 
         private void OnBoolValueUpdated(bool isTrue)
         {
-            BoolValueUpdated?.Invoke(Address.Value, isTrue);
+            m_Storage.CoilInputs.WritePoints(Address.Value, new bool[] { isTrue });
         }
 
         internal bool Delete(string theSubscriptionGuid)

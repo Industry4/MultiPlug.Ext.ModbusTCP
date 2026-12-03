@@ -97,5 +97,10 @@ namespace MultiPlug.Ext.ModbusTCP
                 }
             }
         }
+
+        public override void Shutdown()
+        {
+            Core.Instance.Shutdown();
+        }
     }
 }

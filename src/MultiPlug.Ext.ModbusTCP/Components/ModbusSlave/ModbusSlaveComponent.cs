@@ -171,5 +171,10 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 
             DataStores = new ModbusSlaveDataStore[0];
         }
+
+        internal void Shutdown()
+        {
+            Connection.Close();
+        }
     }
 }

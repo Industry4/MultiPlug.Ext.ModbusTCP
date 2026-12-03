@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using MultiPlug.Base.Exchange;
+using MultiPlug.Ext.ModbusTCP.Components.Utils;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
@@ -10,14 +11,18 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     {
         internal event Action SubscriptionsUpdated;
 
+        private ModbusSlaveStorage m_Storage;
+        public string CurrentValue { get; private set; } = string.Empty;
+
         public ModbusSlaveInputRegister()
         {
             // For Serialization
         }
 
-        internal ModbusSlaveInputRegister(string theId)
+        internal ModbusSlaveInputRegister(string theId, ModbusSlaveStorage theStorage)
         {
             Id = theId;
+            m_Storage = theStorage;
             Description = "Input Register";
             Address = 0;
             Points = 0;
@@ -66,6 +71,8 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                             Guid = string.Copy(NewSubscription.Guid)
                         };
 
+                        Search.Event += OnSubscriptionEvent;
+
                         NewSubscriptions.Add(Search);
                     }
 
@@ -90,6 +97,25 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             }
         }
 
+        private void OnSubscriptionEvent(SubscriptionEvent theEvent)
+        {
+            foreach (var Subject in theEvent.PayloadSubjects)
+            {
+                var points = Conversions.StringToUShortArray(Subject.Value + char.MinValue); // Add Null
+
+                if (points.Length <= Points.Value)
+                {
+                    m_Storage.InputRegisters.WritePoints(Address.Value, points);
+
+                    Read();
+                }
+                else
+                {
+                    // ERROR - Not enough space to store string
+                }
+            }
+        }
+
         internal bool Delete(string theSubscriptionGuid)
         {
             var Search = Subscriptions.FirstOrDefault(Subscription => Subscription.Guid == theSubscriptionGuid);
@@ -98,12 +124,26 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 var list = Subscriptions.ToList();
                 list.Remove(Search);
+                Search.Event -= OnSubscriptionEvent;
                 Subscriptions = list.ToArray();
                 SubscriptionsUpdated?.Invoke();
                 return true;
             }
 
             return false;
+        }
+
+        private void Read()
+        {
+            var Points = m_Storage.InputRegisters.ReadPoints(Address.Value, base.Points.Value);
+            string value = Conversions.UShortArrayToString(Points);
+            int index = value.IndexOf(char.MinValue); // Remove Null
+            if (index != -1)
+            {
+                value = value.Substring(0, index);
+            }
+
+            CurrentValue = value;
         }
     }
 }

@@ -11,7 +11,9 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     {
         internal event Action EventsUpdated;
         internal event Action SubscriptionsUpdated;
-        internal event Action<ushort, bool> BoolValueUpdated;
+
+        private ModbusSlaveStorage m_Storage;
+        private bool m_PreventEvent = false;
 
         private bool m_CurrentValue;
 
@@ -20,9 +22,10 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             // For Serialization
         }
 
-        internal ModbusSlaveCoilDiscrete(string theId)
+        internal ModbusSlaveCoilDiscrete(string theId, ModbusSlaveStorage theStorage)
         {
             Id = theId;
+            m_Storage = theStorage;
             Address = 0;
             Event = new BoolEvent()
             {
@@ -100,12 +103,19 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 
         private void OnBoolValueUpdated(bool isTrue)
         {
-            BoolValueUpdated?.Invoke(Address.Value, isTrue);
+            m_PreventEvent = true;
+            m_Storage.CoilDiscretes.WritePoints(Address.Value, new bool[] { isTrue });
+            m_PreventEvent = false;
         }
 
-        internal void SetValue(bool isTrue)
+        internal void OnExternalWrite(bool isTrue)
         {
-            if(m_CurrentValue != isTrue)
+            if (m_PreventEvent)
+            {
+                return;
+            }
+
+            if (m_CurrentValue != isTrue)
             {
                 m_CurrentValue = isTrue;
 

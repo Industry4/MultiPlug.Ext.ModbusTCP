@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Net;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.Utils
@@ -9,11 +10,27 @@ namespace MultiPlug.Ext.ModbusTCP.Components.Utils
         {
             byte[] raw = System.Text.Encoding.UTF8.GetBytes(theString);
 
-            ushort[] data = new ushort[raw.Length / 2];
+            int RoundUpToEven = raw.Length + (raw.Length % 2);
+            ushort[] data = new ushort[RoundUpToEven / 2];
+
             Buffer.BlockCopy(raw, 0, data, 0, raw.Length);
             for (int u = 0; u < data.Length; u++)
                 data[u] = (ushort)IPAddress.HostToNetworkOrder(Convert.ToInt16(data[u]));
             return data;
+        }
+
+        static internal string UShortArrayToString(ushort[] theUShortArray)
+        {
+            ushort[] hostData = new ushort[theUShortArray.Length];
+            for (int u = 0; u < theUShortArray.Length; u++)
+            {
+                hostData[u] = (ushort)IPAddress.NetworkToHostOrder(unchecked((short)theUShortArray[u]));
+            }
+
+            byte[] raw = new byte[hostData.Length * 2];
+            Buffer.BlockCopy(hostData, 0, raw, 0, raw.Length);
+
+            return System.Text.Encoding.UTF8.GetString(raw);
         }
 
         /// <summary>

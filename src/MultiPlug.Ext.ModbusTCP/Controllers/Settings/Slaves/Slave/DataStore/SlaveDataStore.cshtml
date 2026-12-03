@@ -40,7 +40,7 @@
                         <div class="row-fluid">
                             <div class="span2">
                                 <div class="span12">
-                                    <div class="row-fluid"><div class="span12">Address</div></div>
+                                    <div class="row-fluid"><div class="span12">Unit ID</div></div>
                                     <div class="row-fluid"><div class="span12"><input name="Address" class="input-block-level" type="number" min="1" max="247" step="1" value="@Raw(Model.Extension.Model.Address == null ? Model.Extension.Model.NextAvailableAddress.ToString() : Model.Extension.Model.Address.ToString())" @Raw(Model.Extension.Model.Address != null ? "disabled" : string.Empty)></div></div>
 @if(Model.Extension.Model.Address != null)
 {
@@ -149,7 +149,7 @@ else
                                     <thead>
                                         <tr>
                                             <th>Start Address</th>
-                                            <th>Points</th>
+                                            <th>Length</th>
                                             <th>Description</th>
                                             <th></th>
                                         </tr>
@@ -195,7 +195,7 @@ else
                                     <thead>
                                         <tr>
                                             <th>Start Address</th>
-                                            <th>Points</th>
+                                            <th>Length</th>
                                             <th>Description</th>
                                             <th></th>
                                         </tr>
