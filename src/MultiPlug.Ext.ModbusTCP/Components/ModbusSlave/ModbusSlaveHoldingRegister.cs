@@ -174,7 +174,6 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             }
 
             Read();
-            Console.WriteLine("Event" + Event.Id);
 
             Event.Invoke(new Payload(Event.Id, new PayloadSubject[]
             {

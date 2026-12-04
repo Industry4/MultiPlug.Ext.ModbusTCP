@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
@@ -63,7 +64,10 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     var WriteStart = args.StartingAddress;
                     var WriteEnd = WriteStart + (args.Points.Length - 1);
 
-                   // var HoldingRegister = HoldingRegisters.FirstOrDefault(cd => cd.Address == args.StartingAddress);
+                   // Console.WriteLine("WriteStart:" + WriteStart.ToString());
+                   // Console.WriteLine("WriteEnd:" + WriteEnd.ToString());
+
+                    // var HoldingRegister = HoldingRegisters.FirstOrDefault(cd => cd.Address == args.StartingAddress);
 
                     var Search = HoldingRegisters.Where(HoldingRegister =>
                     {
@@ -74,8 +78,13 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 
                     foreach(var HoldingRegister in Search)
                     {
-                        HoldingRegister.OnExternalWrite();
+                       // Console.WriteLine("HoldingRegister Address:" + HoldingRegister.Address.ToString());
+                      //  Console.WriteLine("HoldingRegister Length:" + HoldingRegister.Points.Value.ToString());
+
+                        Task.Run(() => HoldingRegister.OnExternalWrite());
                     }
+
+                   // Console.WriteLine("----");
                 }
             };
         }
