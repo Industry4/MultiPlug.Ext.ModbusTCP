@@ -77,7 +77,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Ho
             return new Response
             {
                 Model = model,
-                Template = Templates.SettingsSlaveHoldingRegisterSubscription
+                Template = Templates.SettingsSlaveHoldingRegisterSubscription,
+                HeadMarkUp = Templates.SettingsCss
             };
         }
 

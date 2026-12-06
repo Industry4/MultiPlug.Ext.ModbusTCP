@@ -11,7 +11,9 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     {
         internal event Action EventsUpdated;
         internal event Action SubscriptionsUpdated;
+#pragma warning disable 67
         internal event Action<EventLogEntryCodes, string[]> LogAlways;
+#pragma warning restore 67
         internal event Action<EventLogEntryCodes, string[]> LogBasic;
         internal event Action<EventLogEntryCodes, string[]> LogVerbose;
 

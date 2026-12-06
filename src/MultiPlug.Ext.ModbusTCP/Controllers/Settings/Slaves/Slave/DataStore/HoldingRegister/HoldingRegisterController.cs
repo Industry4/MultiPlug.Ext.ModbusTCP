@@ -82,7 +82,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Ho
                 {
                     Slave = Slave.Guid,
                     DataStore = DataStore.Address,
-                    Guid = Guid.NewGuid().ToString().Substring(0, 8),
+                    Guid = string.Empty,
                     Address = null,
                     Points = null,
                     EventId = "Modbus-HoldingRegister-" + Guid.NewGuid().ToString().Substring(0, 8),
@@ -98,7 +98,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Ho
             return new Response
             {
                 Model = model,
-                Template = Templates.SettingsSlaveHoldingRegister
+                Template = Templates.SettingsSlaveHoldingRegister,
+                HeadMarkUp = Templates.SettingsCss
             };
         }
 

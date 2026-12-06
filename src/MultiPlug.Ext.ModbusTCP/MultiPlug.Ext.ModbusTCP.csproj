@@ -70,6 +70,7 @@
     <Compile Include="Controllers\Assets\AssetsEndpoint.cs" />
     <Compile Include="Controllers\Assets\CSSController.cs" />
     <Compile Include="Controllers\Assets\ImagesController.cs" />
+    <Compile Include="Controllers\Assets\JavaScriptsController.cs" />
     <Compile Include="Controllers\Settings\About\AboutController.cs" />
     <Compile Include="Controllers\Settings\Home\HomeController.cs" />
     <Compile Include="Controllers\Settings\Masters\MastersController.cs" />
@@ -157,6 +158,8 @@
   <ItemGroup>
     <Content Include="Controllers\Assets\Resources\Css\modbus.css" />
     <Content Include="Controllers\Assets\Resources\Image\modbus.png" />
+    <Content Include="Controllers\Assets\Resources\Js\Full\jquery.dirty.js" />
+    <Content Include="Controllers\Assets\Resources\Js\Minified\jquery.dirty.min.js" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

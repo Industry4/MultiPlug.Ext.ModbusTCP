@@ -80,7 +80,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.In
                 {
                     Slave = Slave.Guid,
                     DataStore = DataStore.Address,
-                    Guid = Guid.NewGuid().ToString().Substring(0, 8),
+                    Guid = string.Empty,
                     Description = "Input Register",
                     Address = null,
                     Points = null,
@@ -94,7 +94,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.In
             return new Response
             {
                 Model = model,
-                Template = Templates.SettingsSlaveInputRegister
+                Template = Templates.SettingsSlaveInputRegister,
+                HeadMarkUp = Templates.SettingsCss
             };
         }
 

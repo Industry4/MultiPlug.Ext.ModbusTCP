@@ -18,8 +18,11 @@
                 <p style="font-size:22.75px; padding-top:10px; text-align:center;">Slave</p>
             </div>
             <div class="span2" style="text-align: right;">
-                <button type="submit" value="submit" style="height:54px; width:65px" class="item btn"><i class="icon-save icon-large"></i><p>Save</p></button>
-            </div>
+@if (Model.Extension.Model.Address == null)
+{
+                    <button type="submit" value="submit" style="height:54px; width:65px" class="item btn"><i class="icon-save icon-large"></i><p>Save</p></button>
+}
+                </div>
         </div>
     </div>
     <section class="row-fluid">
@@ -253,4 +256,7 @@ else
         });
     }
     ApplyDelete(document);
+    if ("@Raw(Model.Extension.Model.Address == null ? "" : Model.Extension.Model.Address.ToString())" == "") {
+        $("form").dirty("setAsDirty");
+    }
 </script>

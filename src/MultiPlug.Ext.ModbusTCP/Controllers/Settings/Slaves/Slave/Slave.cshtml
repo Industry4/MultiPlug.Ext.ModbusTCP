@@ -176,4 +176,8 @@
         });
         scrollLogToBottom('Logging');
     });
+
+    if ("@Raw(Model.Extension.Model.Guid)" == "") {
+        $("form").dirty("setAsDirty");
+    }
 </script>

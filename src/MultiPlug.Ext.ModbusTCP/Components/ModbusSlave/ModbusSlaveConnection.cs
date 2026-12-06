@@ -18,8 +18,10 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         private Task m_ListenAsyncTask;
 
         internal event Action<EventLogEntryCodes, string[]> LogAlways;
+#pragma warning disable 67
         internal event Action<EventLogEntryCodes, string[]> LogBasic;
         internal event Action<EventLogEntryCodes, string[]> LogVerbose;
+#pragma warning restore 67
 
         internal void Close()
         {

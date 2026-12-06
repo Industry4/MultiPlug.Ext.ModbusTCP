@@ -85,7 +85,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                 {
                     Slave = Slave.Guid,
                     DataStore = DataStore.Address,
-                    Guid = Guid.NewGuid().ToString().Substring(0, 8),
+                    Guid = string.Empty,
                     Address = null,
                     EventId = "Modbus-CoilDiscrete-" + Guid.NewGuid().ToString().Substring(0, 8),
                     EventDescription = "Coil Discrete",
@@ -103,7 +103,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
             return new Response
             {
                 Model = model,
-                Template = Templates.SettingsSlaveCoilDiscrete
+                Template = Templates.SettingsSlaveCoilDiscrete,
+                HeadMarkUp = Templates.SettingsCss
             };
         }
 
@@ -111,7 +112,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
         {
             if (theModel != null)
             {
-               string CoilDiscreteGuid = string.IsNullOrEmpty(theModel.Guid) ? Guid.NewGuid().ToString() : theModel.Guid;
+               string CoilDiscreteGuid = string.IsNullOrEmpty(theModel.Guid) ? Guid.NewGuid().ToString().Substring(0, 8) : theModel.Guid;
 
                 var NewSubscriptions = new List<Models.Exchange.BoolSubscription>();
 

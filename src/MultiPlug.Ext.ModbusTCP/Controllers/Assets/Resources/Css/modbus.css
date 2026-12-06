@@ -1,2 +1,5 @@
-﻿.btn-fr {
+﻿.notifications.top-right {
+    z-index: 2;
+}
+.btn-fr {
     float: right; }

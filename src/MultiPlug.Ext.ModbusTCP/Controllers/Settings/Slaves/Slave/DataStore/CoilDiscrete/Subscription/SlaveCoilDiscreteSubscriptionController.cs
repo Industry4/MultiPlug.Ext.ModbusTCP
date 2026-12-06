@@ -80,7 +80,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
             return new Response
             {
                 Model = model,
-                Template = Templates.SettingsSlaveCoilDiscreteSubscription
+                Template = Templates.SettingsSlaveCoilDiscreteSubscription,
+                HeadMarkUp = Templates.SettingsCss
             };
         }
 

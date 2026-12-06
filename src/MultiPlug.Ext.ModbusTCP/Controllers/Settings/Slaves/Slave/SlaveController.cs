@@ -49,8 +49,6 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave
             }
             else
             {
-                string Guid = System.Guid.NewGuid().ToString();
-
                 model = new SlaveSetupModel
                 {
                     Guid = string.Empty,

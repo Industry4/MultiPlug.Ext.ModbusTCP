@@ -81,7 +81,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
                 {
                     Slave = Slave.Guid,
                     DataStore = DataStore.Address,
-                    Guid = Guid.NewGuid().ToString().Substring(0, 8),
+                    Guid = string.Empty,
                     Address = null,
                     Description = string.Empty,
                     SubscriptionGuid = new string[0],
@@ -95,7 +95,8 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
             return new Response
             {
                 Model = model,
-                Template = Templates.SettingsSlaveCoilInput
+                Template = Templates.SettingsSlaveCoilInput,
+                HeadMarkUp = Templates.SettingsCss
             };
         }
 
@@ -103,7 +104,7 @@ namespace MultiPlug.Ext.ModbusTCP.Controllers.Settings.Slaves.Slave.DataStore.Co
         {
             if (theModel != null)
             {
-                string CoilInputGuid = string.IsNullOrEmpty(theModel.Guid) ? Guid.NewGuid().ToString() : theModel.Guid;
+                string CoilInputGuid = string.IsNullOrEmpty(theModel.Guid) ? Guid.NewGuid().ToString().Substring(0, 8) : theModel.Guid;
 
                 var NewSubscriptions = new List<Models.Exchange.BoolSubscription>();
 
