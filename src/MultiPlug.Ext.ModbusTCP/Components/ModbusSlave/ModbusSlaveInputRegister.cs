@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MultiPlug.Base.Exchange;
 using MultiPlug.Ext.ModbusTCP.Components.Utils;
+using MultiPlug.Ext.ModbusTCP.Diagnostics;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
@@ -10,6 +11,9 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     public class ModbusSlaveInputRegister : ModbusSlaveInputRegisterProperties
     {
         internal event Action SubscriptionsUpdated;
+        internal event Action<EventLogEntryCodes, string[]> LogAlways;
+        internal event Action<EventLogEntryCodes, string[]> LogBasic;
+        internal event Action<EventLogEntryCodes, string[]> LogVerbose;
 
         private ModbusSlaveStorage m_Storage;
         public string CurrentValue { get; private set; } = string.Empty;
@@ -111,7 +115,8 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                 }
                 else
                 {
-                    // ERROR - Not enough space to store string
+                    LogAlways?.Invoke(EventLogEntryCodes.ModbusSlaveInputRegisterWriteTooLarge, new string[] { Points.Value.ToString(), points.Length.ToString() });
+                    LogVerbose?.Invoke(EventLogEntryCodes.ModbusSlaveInputRegisterWriteTooLargeValue, new string[] { Subject.Value });
                 }
             }
         }

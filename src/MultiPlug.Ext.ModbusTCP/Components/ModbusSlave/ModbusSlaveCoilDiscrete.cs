@@ -1,9 +1,9 @@
-﻿using MultiPlug.Ext.ModbusTCP.Components.Utils;
-using MultiPlug.Ext.ModbusTCP.Models.Components;
-using MultiPlug.Ext.ModbusTCP.Models.Exchange;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using MultiPlug.Ext.ModbusTCP.Diagnostics;
+using MultiPlug.Ext.ModbusTCP.Models.Components;
+using MultiPlug.Ext.ModbusTCP.Models.Exchange;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
 {
@@ -11,6 +11,9 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     {
         internal event Action EventsUpdated;
         internal event Action SubscriptionsUpdated;
+        internal event Action<EventLogEntryCodes, string[]> LogAlways;
+        internal event Action<EventLogEntryCodes, string[]> LogBasic;
+        internal event Action<EventLogEntryCodes, string[]> LogVerbose;
 
         private ModbusSlaveStorage m_Storage;
         private bool m_PreventEvent = false;
@@ -115,9 +118,13 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                 return;
             }
 
+            LogBasic?.Invoke(EventLogEntryCodes.ModbusSlaveCoilDiscreteExternalWrite, new string[] { Address.Value.ToString() });
+
             if (m_CurrentValue != isTrue)
             {
                 m_CurrentValue = isTrue;
+
+                LogVerbose?.Invoke(EventLogEntryCodes.ModbusSlaveCoilDiscreteValue, new string[] { Address.Value.ToString(), m_CurrentValue ? "true" : "false" });
 
                 Event.Invoke(new Base.Exchange.Payload(Event.Id, new Base.Exchange.PayloadSubject[]
                 {

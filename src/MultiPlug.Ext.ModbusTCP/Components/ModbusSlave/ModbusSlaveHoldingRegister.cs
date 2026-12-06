@@ -1,8 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
+using System.Collections.Generic;
 using MultiPlug.Base.Exchange;
 using MultiPlug.Ext.ModbusTCP.Components.Utils;
+using MultiPlug.Ext.ModbusTCP.Diagnostics;
 using MultiPlug.Ext.ModbusTCP.Models.Components;
 
 namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
@@ -11,6 +12,9 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
     {
         internal event Action EventsUpdated;
         internal event Action SubscriptionsUpdated;
+        internal event Action<EventLogEntryCodes, string[]> LogAlways;
+        internal event Action<EventLogEntryCodes, string[]> LogBasic;
+        internal event Action<EventLogEntryCodes, string[]> LogVerbose;
 
         private ModbusSlaveStorage m_Storage;
         private bool m_PreventEvent = false;
@@ -123,7 +127,8 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                 }
                 else
                 {
-                    // ERROR - Not enough space to store string
+                    LogAlways?.Invoke(EventLogEntryCodes.ModbusSlaveHoldingRegisterWriteTooLarge, new string[] { Points.Value.ToString(), points.Length.ToString() });
+                    LogVerbose?.Invoke(EventLogEntryCodes.ModbusSlaveHoldingRegisterWriteTooLargeValue, new string[] { Subject.Value });
                 }
             }
         }
@@ -173,7 +178,11 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                 return;
             }
 
+            LogBasic?.Invoke(EventLogEntryCodes.ModbusSlaveHoldingRegisterExternalWrite, new string[] { Address.Value.ToString(), Points.Value.ToString() });
+
             Read();
+
+            LogVerbose?.Invoke(EventLogEntryCodes.ModbusSlaveHoldingRegisterValue, new string[] { Address.Value.ToString(), CurrentValue });
 
             Event.Invoke(new Payload(Event.Id, new PayloadSubject[]
             {

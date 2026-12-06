@@ -15,7 +15,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         readonly ILoggingService m_LoggingService;
 
         readonly ModbusSlaveConnection Connection = new ModbusSlaveConnection();
-        private ModbusSlaveLogging m_Logging;
+        private ModbusSlaveLogging m_LoggingEventManager;
 
         internal string LogEventId
         {
@@ -35,7 +35,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         {
             Guid = theGuid;
             m_LoggingService = theLoggingService;
-            m_Logging = new ModbusSlaveLogging(theLoggingService);
+            m_LoggingEventManager = new ModbusSlaveLogging(theLoggingService);
 
             Port = 502;
             NICIndex = -1;
@@ -63,7 +63,7 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             }
             if (theNewProperties.LoggingLevel != null && theNewProperties.LoggingLevel != LoggingLevel)
             {
-                m_Logging.SetLoggingLevel(LoggingLevel.Value, theNewProperties.LoggingLevel.Value, DataStores);
+                m_LoggingEventManager.SetLoggingLevel(LoggingLevel.Value, theNewProperties.LoggingLevel.Value, DataStores, Connection);
                 LoggingLevel = theNewProperties.LoggingLevel;
             }
 
@@ -114,14 +114,14 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
                     }
 
                     DataStores = list.ToArray();
-                    m_Logging.SetLoggingLevel(0, LoggingLevel.Value, NewDataStores.ToArray());
+                    m_LoggingEventManager.Init(LoggingLevel.Value, NewDataStores.ToArray(), Connection);
 
                     EventsUpdated?.Invoke();
                     SubscriptionsUpdated?.Invoke();
                 }
             }
 
-            Connection.Connect(DataStores, NICIndex, IPAddress, Port);
+            Connection.Connect(DataStores, NICIndex.Value, IPAddress, Port.Value);
         }
 
         private void OnSubscriptionsUpdated()
@@ -142,13 +142,14 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
             {
                 DataStore.EventsUpdated -= OnEventsUpdated;
                 DataStore.SubscriptionsUpdated -= OnSubscriptionsUpdated;
+                m_LoggingEventManager.Destroy(LoggingLevel.Value, DataStore);
                 DataStore.Destroy();
                 var ds = DataStores.ToList();
                 ds.Remove(DataStore);
                 DataStores = ds.ToArray();
                 OnEventsUpdated();
                 OnSubscriptionsUpdated();
-                Connection.Connect(DataStores, NICIndex, IPAddress, Port);
+                Connection.Connect(DataStores, NICIndex.Value, IPAddress, Port.Value);
                 return true;
             }
             else
@@ -160,7 +161,16 @@ namespace MultiPlug.Ext.ModbusTCP.Components.ModbusSlave
         internal void Destroy()
         {
             Connection.Close();
-            m_LoggingService.Delete();
+            m_LoggingEventManager.Destroy(LoggingLevel.Value, DataStores, Connection);
+
+            try
+            {
+                // https://github.com/British-Systems/MultiPlug/issues/52
+                m_LoggingService.Delete();
+            }
+            catch (NotImplementedException)
+            {
+            }
 
             foreach (var DataStore in DataStores)
             {
